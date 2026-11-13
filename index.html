@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TechM Internship Portal</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='0,9.6 32,3.8 32,22.4 0,28.2' fill='%23E31837'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<style>
+/* Layout: a single committed brand look (the product's own) — navy stage bands for the hero and showcases,
+   beige pin-stripe banners per portal, white paper for reading. Square corners everywhere, as in the product. */
+:root {
+  color-scheme: light;
+  --red: #E31837;
+  --red-dark: #C3122D;
+  --maroon: #5C0029;
+  --navy: #0A0838;
+  --navy-2: #13104d;
+  --peach: #F8B4A3;
+  --beige: #F5F0E8;
+  --wedge: #EBE3D6;
+  --page: #FBF9F5;
+  --white: #FFFFFF;
+  --ink: #111111;
+  --body: #29251D;
+  --muted: #5F574A;
+  --border: #E5DFD3;
+  --divider: #EFE9DF;
+  --lilac: #C9C6DC;
+  --lilac-dim: #8F8CB3;
+  --green: #1E7A46;
+  --font: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --stripes: repeating-linear-gradient(90deg, rgba(41, 37, 29, 0.07) 0 1px, transparent 1px 55px);
+  --stripes-dark: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 55px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { margin: 0; letter-spacing: -0.03em; text-wrap: balance; font-weight: 600; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.on-dark .eyebrow { color: var(--peach); }
+.lede { font-size: 17px; line-height: 1.7; color: var(--body); max-width: 64ch; }
+.on-dark .lede { color: var(--lilac); }
+h2 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; }
+h3 { font-size: 20px; letter-spacing: -0.02em; }
+section { padding-block: clamp(64px, 9vw, 112px); }
+.head { display: grid; gap: 16px; margin-bottom: clamp(32px, 5vw, 56px); }
+.on-dark { background: var(--navy); color: #fff; position: relative; overflow: hidden; }
+.on-dark::before { content: ""; position: absolute; inset: 0; background: var(--stripes-dark); pointer-events: none; }
+.on-dark > * { position: relative; }
+.rule-red { width: 56px; height: 4px; background: var(--red); }
+
+/* ── top bar ── */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 21; background: #fff; }
+.topbar .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
+.brandmark { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.brandmark i { width: 22px; height: 16px; background: var(--red); transform: skewY(-12deg); display: block; }
+.brandmark span { color: var(--muted); font-weight: 400; }
+.jump { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-left: auto; min-width: 0; }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 8px 12px; white-space: nowrap; }
+.jump a:hover { color: var(--ink); box-shadow: inset 0 -2px 0 var(--red); }
+
+/* ── hero ── */
+.hero { padding-block: clamp(32px, 4vw, 52px) clamp(32px, 3.5vw, 44px); }
+.hero::after { content: ""; position: absolute; inset: 0; background: var(--navy-2); clip-path: polygon(52% 100%, 100% 18%, 100% 100%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 2; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: center; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--peach); }
+.kicker i { width: 28px; height: 2px; background: var(--red); display: block; }
+.hero h1 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; font-weight: 700; letter-spacing: -0.045em; margin-top: 16px; }
+.hero h1 em { font-style: normal; color: var(--red); }
+.hero .lede { margin-top: 20px; font-size: 17px; max-width: 46ch; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.cta a { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; height: 46px; padding: 0 22px; display: inline-flex; align-items: center; gap: 10px; }
+.cta .go { background: var(--red); color: #fff; }
+.cta .go:hover { background: var(--red-dark); }
+.cta .ghost { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
+.cta .ghost:hover { box-shadow: inset 0 0 0 1px #fff; }
+.stack-tags { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 26px; font-size: 13px; color: var(--lilac); }
+.stack-tags span::before { content: ""; display: inline-block; width: 5px; height: 5px; background: var(--red); margin-right: 8px; vertical-align: middle; }
+.showcase { position: relative; aspect-ratio: 16 / 11.5; }
+.showcase::before { content: ""; position: absolute; inset: 8% 4% 0 10%; background: radial-gradient(closest-side, rgba(227, 24, 55, 0.35), transparent); filter: blur(30px); }
+.win { position: absolute; background: #fff; box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.7); overflow: hidden; }
+.win .chrome { display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px; background: #ECE7DE; }
+.win .chrome i { width: 7px; height: 7px; border-radius: 50%; background: #CFC7BA; }
+.win .chrome span { margin-left: 10px; height: 11px; width: 38%; background: #fff; }
+.win img { display: block; width: 100%; }
+.win.back { width: 74%; left: 0; top: 0; opacity: 0.55; }
+.win.front { width: 80%; right: 4%; top: 17%; }
+.device { position: absolute; right: 0; bottom: 0; width: 22%; border: 6px solid #1c1b22; border-radius: 26px; overflow: hidden; background: #1c1b22; box-shadow: 0 30px 60px -16px rgba(0, 0, 0, 0.75); }
+.device img { display: block; width: 100%; border-radius: 19px; }
+.chip { position: absolute; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); padding: 10px 14px; box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.55); white-space: nowrap; }
+.chip i { width: 30px; height: 30px; display: grid; place-items: center; font-style: normal; font-weight: 700; font-size: 13px; flex: none; }
+.chip b { display: block; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.chip small { font-size: 11px; color: var(--muted); }
+.chip.c1 { left: -4%; bottom: 10%; } .chip.c1 i { background: #E4F2E9; color: var(--green); }
+.chip.c2 { right: 18%; top: 4%; } .chip.c2 i { background: #FDECEF; color: var(--red); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(24px, 3vw, 36px); border-top: 1px solid rgba(255, 255, 255, 0.16); }
+.facts div { padding: 18px 20px 0 0; }
+.facts b { display: block; font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.facts small { display: block; margin-top: 6px; font-size: 13px; color: var(--lilac); }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .chip.c1 { left: 0; } .chip.c2 { right: 0; }
+}
+@media (max-width: 520px) { .chip { display: none; } }
+/* ── overview ── */
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.pillars { display: grid; gap: 0; border-top: 1px solid var(--border); }
+.pillar { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding-block: 22px; border-bottom: 1px solid var(--border); }
+.pillar i { width: 44px; height: 44px; display: grid; place-items: center; background: #fdecef; color: var(--red); font-style: normal; font-weight: 700; }
+.pillar p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.flow { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; }
+.flow span { font-size: 13px; font-weight: 500; padding: 10px 14px; background: var(--white); border: 1px solid var(--border); white-space: nowrap; }
+.flow span.d { background: var(--navy); color: #fff; border-color: var(--navy); }
+.flow span.end { background: var(--red); color: #fff; border-color: var(--red); }
+.flow b { width: 18px; height: 1px; background: var(--muted); display: block; }
+
+/* ── journey ── */
+.journey { margin-top: 80px; display: grid; gap: 32px; }
+.journey-head { display: grid; gap: 10px; max-width: 720px; }
+.journey-head h3 { font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -0.035em; line-height: 1.1; }
+.journey-head p { color: var(--muted); font-size: 15px; }
+.phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; counter-reset: st; }
+.phase { position: relative; background: var(--white); border: 1px solid var(--border); display: grid; grid-template-rows: auto 1fr auto; min-width: 0; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.phase:hover { border-color: var(--ink); transform: translateY(-3px); box-shadow: 0 18px 36px -24px rgba(10, 8, 56, 0.45); }
+.phase + .phase::before { content: ""; position: absolute; left: -20px; top: 44px; width: 20px; height: 2px; background: var(--border); }
+.phase + .phase::after { content: ""; position: absolute; left: -9px; top: 39px; width: 8px; height: 8px; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: rotate(45deg); }
+.ph-top { padding: 20px 20px 16px; border-top: 4px solid var(--maroon); display: grid; gap: 4px; }
+.ph-top .n { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ph-top b { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+.phase.first .ph-top { border-top-color: var(--red); }
+.ph-steps { list-style: none; margin: 0; padding: 4px 20px 16px; display: grid; gap: 0; align-content: start; }
+.ph-steps li { counter-increment: st; padding: 10px 0; border-top: 1px solid var(--divider); display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 8px; font-size: 14px; line-height: 1.35; }
+.ph-steps li::before { content: counter(st, decimal-leading-zero); grid-row: span 2; font-size: 11px; font-weight: 600; color: var(--muted); padding-top: 2px; font-variant-numeric: tabular-nums; }
+.ph-steps li small { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ph-steps li.you small { color: var(--red); }
+.ph-steps li.you::before { color: var(--red); }
+.ph-gate { padding: 12px 20px 12px 34px; background: var(--page); border-top: 1px solid var(--border); font-size: 12px; line-height: 1.5; color: var(--muted); position: relative; }
+.ph-gate b { color: var(--ink); font-weight: 600; }
+.ph-gate i { position: absolute; left: 20px; top: 18px; width: 6px; height: 6px; background: var(--red); }
+.outcome { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; background: var(--navy); color: #fff; padding: 20px 24px; position: relative; overflow: hidden; }
+.outcome::before { content: ""; position: absolute; inset: 0; background: var(--stripes-dark); }
+.outcome > * { position: relative; }
+.outcome b { font-size: 18px; font-weight: 600; }
+.outcome span { font-size: 13px; color: var(--lilac); }
+.outcome .key { display: flex; gap: 20px; flex-wrap: wrap; }
+.outcome .key em { font-style: normal; display: inline-flex; align-items: center; gap: 8px; }
+.outcome .key em::before { content: ""; width: 10px; height: 10px; background: var(--red); }
+.outcome .key em.t::before { background: transparent; border: 2px solid var(--peach); width: 8px; height: 8px; }
+@media (max-width: 1100px) {
+  .phases { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .phase + .phase::before { left: 28px; top: -16px; width: 2px; height: 16px; }
+  .phase + .phase::after { left: 24px; top: -9px; transform: rotate(135deg); }
+  .ph-steps { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); column-gap: 24px; }
+}
+
+/* ── case-study structure ── */
+.progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--red); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.jump a.on { color: var(--ink); box-shadow: inset 0 -2px 0 var(--red); }
+.sec-label { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.sec-label span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sec-label::after { content: ""; flex: 0 0 40px; height: 1px; background: var(--border); }
+.on-dark .sec-label { color: var(--peach); }
+.on-dark .sec-label span { color: var(--lilac-dim); }
+.on-dark .sec-label::after { background: rgba(255, 255, 255, 0.2); }
+.alt { background: var(--white); border-block: 1px solid var(--border); }
+section[id] { scroll-margin-top: 72px; }
+
+.glance { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border); }
+.meta div { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--border); }
+.meta dt { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.meta dd { margin: 4px 0 0; font-size: 15px; font-weight: 500; }
+.meta { margin: 0; }
+
+.users { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 32px; align-items: start; }
+.utabs { display: grid; gap: 4px; }
+.utabs button { text-align: left; font: 500 15px var(--font); background: transparent; border: 0; border-left: 2px solid var(--border); padding: 14px 16px; color: var(--muted); cursor: pointer; display: grid; gap: 2px; }
+.utabs button small { font-size: 12px; font-weight: 400; }
+.utabs button[aria-selected="true"] { color: var(--ink); border-left-color: var(--red); background: var(--page); font-weight: 600; }
+.upanel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.upanel h3 { font-size: 24px; letter-spacing: -0.03em; }
+.upanel .quote { font-size: 17px; line-height: 1.55; color: var(--body); border-left: 3px solid var(--red); padding-left: 16px; margin-top: 12px; }
+.ulist { display: grid; gap: 18px; margin-top: 22px; }
+.ulist div b { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.ulist ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; color: var(--body); }
+.upanel figure { margin: 0; border: 1px solid var(--border); background: var(--white); }
+.upanel figure img { display: block; width: 100%; }
+.upanel figcaption { font-size: 12px; color: var(--muted); padding: 10px 12px; border-top: 1px solid var(--border); }
+
+.process { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--ink); counter-reset: pr; }
+.process li { counter-increment: pr; padding: 22px 20px 0 0; display: grid; gap: 8px; align-content: start; }
+.process li::before { content: counter(pr, decimal-leading-zero); font-size: 13px; font-weight: 600; color: var(--red); }
+.process b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.process p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.process small { font-size: 12px; color: var(--ink); font-weight: 500; }
+
+.ia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.ia-col { border: 1px solid var(--border); background: var(--white); padding: 20px; display: grid; gap: 12px; align-content: start; }
+.ia-col > b { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.ia-col.core { border-color: var(--ink); }
+.ia-list { display: grid; gap: 6px; }
+.ia-list.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ia-list a { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; background: var(--page); text-decoration: none; font-size: 14px; font-weight: 500; transition: background 0.15s; }
+.ia-list a:hover { background: var(--beige); }
+.ia-list a em { font-style: normal; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ia-note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+.decisions { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px; align-items: start; }
+.dlist { display: grid; border-top: 1px solid var(--border); }
+.dlist button { text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border); padding: 18px 0; cursor: pointer; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 10px; font: inherit; color: var(--muted); }
+.dlist button span { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dlist button b { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+.dlist button p { grid-column: 2; font-size: 14px; line-height: 1.55; display: none; color: var(--body); }
+.dlist button[aria-selected="true"] { color: var(--ink); }
+.dlist button[aria-selected="true"] span { color: var(--red); }
+.dlist button[aria-selected="true"] p { display: block; }
+.dview { position: sticky; top: 96px; display: grid; gap: 12px; }
+.dview .win2 { background: #fff; border: 1px solid var(--border); box-shadow: 0 24px 50px -30px rgba(41, 37, 29, 0.5); }
+.dview .win2 .chrome { height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #ECE7DE; }
+.dview .win2 .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #CFC7BA; }
+.dview img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.dview .cap { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.dview .cap button { font: 600 13px var(--font); background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--red); }
+
+.results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.result { border: 1px solid var(--border); background: var(--white); padding: 22px; display: grid; gap: 8px; align-content: start; }
+.result b { font-size: 34px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--maroon); font-variant-numeric: tabular-nums; }
+.result span { font-size: 15px; font-weight: 600; }
+.result p { font-size: 14px; color: var(--muted); }
+.learn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 56px; border-top: 1px solid var(--border); padding-top: 32px; }
+.learn h3 { font-size: 17px; }
+.learn p { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+.next { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 28px; background: var(--beige); position: relative; overflow: hidden; }
+.next::before { content: ""; position: absolute; inset: 0; background: var(--stripes); }
+.next > * { position: relative; }
+.next b { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.next a { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; background: var(--red); color: #fff; padding: 14px 22px; }
+
+@media (max-width: 1000px) {
+  .glance, .users, .upanel, .decisions { grid-template-columns: minmax(0, 1fr); }
+  .utabs { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; gap: 0; }
+  .utabs button { border-left: 0; border-bottom: 2px solid var(--border); white-space: nowrap; }
+  .utabs button[aria-selected="true"] { border-bottom-color: var(--red); }
+  .utabs button small { display: none; }
+  .process { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+  .process li { border-top: 1px solid var(--border); padding: 18px 0; grid-template-columns: 40px minmax(0, 1fr); }
+  .process li > * { grid-column: 2; }
+  .process li::before { grid-row: span 3; }
+  .ia { grid-template-columns: minmax(0, 1fr); }
+  .dview { position: static; order: -1; }
+  .results, .learn { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) { .meta, .ia-list.two-col { grid-template-columns: minmax(0, 1fr); } }
+.glance > *, .users > *, .upanel > *, .decisions > *, .ia > *, .results > *, .learn > * { min-width: 0; }
+
+/* ── design system ── */
+.ds { display: grid; gap: 24px; }
+.panel { background: var(--white); border: 1px solid var(--border); padding: clamp(22px, 3vw, 36px); display: grid; gap: 24px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; }
+.panel-head p { color: var(--muted); font-size: 14px; max-width: 58ch; }
+.label { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr)); gap: 12px; }
+.sw { border: 1px solid var(--border); }
+.sw i { display: block; height: 84px; }
+.sw div { padding: 10px 12px 12px; display: grid; gap: 2px; }
+.sw b { font-size: 14px; font-weight: 600; }
+.sw small { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.two { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; }
+.scale div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--divider); }
+.scale div:last-child { border-bottom: 0; }
+.scale small { font-size: 12px; color: var(--muted); }
+.scale span { overflow-wrap: anywhere; }
+.weights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.weights div { border: 1px solid var(--border); padding: 16px; }
+.weights b { display: block; font-size: 44px; line-height: 1; letter-spacing: -0.04em; }
+.weights small { font-size: 12px; color: var(--muted); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; }
+.rule { border: 1px solid var(--border); padding: 18px; display: grid; gap: 8px; align-content: start; }
+.rule .demo { height: 70px; display: flex; align-items: center; gap: 12px; }
+.rule b { font-size: 15px; font-weight: 600; }
+.rule small { font-size: 12px; color: var(--muted); }
+.spacing { display: flex; flex-wrap: wrap; gap: 20px; align-items: end; }
+.spacing div { display: grid; gap: 6px; justify-items: center; font-size: 12px; color: var(--muted); }
+.spacing i { display: block; background: var(--red); }
+
+/* live components (the product's real look) */
+.kit { background: var(--page); border: 1px solid var(--border); padding: clamp(18px, 3vw, 28px); display: grid; gap: 26px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { font: 600 13px/1 var(--font); letter-spacing: 0.04em; text-transform: uppercase; height: 44px; padding: 0 24px; border: 0; cursor: pointer; transition: background 0.15s, box-shadow 0.15s; }
+.btn.primary { background: var(--red); color: #fff; }
+.btn.primary:hover { background: var(--red-dark); }
+.btn.secondary { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #CFC7BA; }
+.btn.secondary:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.btn.dark { background: var(--ink); color: #fff; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.field { display: grid; gap: 6px; flex: 1 1 220px; }
+.field label { font-size: 14px; font-weight: 500; color: var(--body); }
+.field input { font: 400 15px var(--font); border: 0; border-bottom: 1px solid #8A8274; background: transparent; padding: 4px 0 8px; color: var(--ink); border-radius: 0; }
+.field input:focus { outline: none; border-bottom: 2px solid var(--red); }
+.field.err input { border-bottom: 1.5px solid var(--red); }
+.field small { font-size: 12px; color: #B3122C; }
+.badge { font-size: 12px; font-weight: 600; padding: 6px 10px; }
+.ok { background: #E4F2E9; color: #1E6B3F; } .wait { background: #FDF3DC; color: #8A5A00; } .act { background: #FDECEF; color: #B3122C; } .neu { background: var(--beige); color: var(--muted); }
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tabs button { font: 600 14px var(--font); background: none; border: 0; border-bottom: 2px solid transparent; padding: 0 0 12px; color: var(--muted); cursor: pointer; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--red); }
+.tabs em { font-style: normal; font-size: 12px; padding: 2px 6px; background: #EFE9DF; }
+.tabs button[aria-selected="true"] em { background: var(--red); color: #fff; }
+.kpi { background: #fff; border: 1px solid var(--border); padding: 20px; display: flex; gap: 16px; flex: 1 1 240px; }
+.kpi .tile { width: 48px; height: 48px; background: #FDECEF; display: grid; place-items: center; flex: none; }
+.kpi small { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.kpi b { display: block; font-size: 22px; font-weight: 600; margin-top: 4px; }
+.kpi span { font-size: 13px; color: var(--muted); }
+.side { background: var(--navy); padding: 14px 12px; flex: 0 1 260px; display: grid; gap: 2px; }
+.side small { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: var(--lilac-dim); padding: 10px 16px 6px; }
+.side a { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 16px; color: var(--lilac); text-decoration: none; font-size: 14px; }
+.side a.on { background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 var(--red); }
+.side a.lock { color: #6F6C8F; }
+.banner { position: relative; overflow: hidden; background: var(--beige); padding: 26px 28px; display: grid; gap: 6px; }
+.banner::before { content: ""; position: absolute; inset: 0; background: var(--stripes); }
+.banner::after { content: ""; position: absolute; inset: 0; background: var(--wedge); clip-path: polygon(30% 100%, 100% 35%, 100% 100%); opacity: 0.85; }
+.banner > * { position: relative; z-index: 1; }
+.banner small { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); }
+.banner b { font-size: clamp(22px, 3vw, 32px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+
+/* ── devices band ── */
+.devices { display: flex; align-items: flex-end; justify-content: center; gap: clamp(12px, 2.4vw, 32px); flex-wrap: wrap; }
+.d-desk { width: min(680px, 100%); }
+.d-desk .screen { background: #1c1b22; padding: 10px 10px 0; border-radius: 12px 12px 0 0; }
+.d-desk .bar { display: flex; gap: 6px; padding: 0 4px 9px; }
+.d-desk .bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3846; }
+.d-desk .base { height: 14px; background: linear-gradient(#2a2933, #17161d); margin: 0 -3%; border-radius: 0 0 10px 10px; }
+.d-desk img, .d-tab img, .d-phone img { display: block; width: 100%; }
+.d-tab { width: min(250px, 44%); background: #1c1b22; padding: 11px; border-radius: 24px; }
+.d-tab img { border-radius: 12px; }
+.d-phone { width: min(150px, 30%); background: #1c1b22; padding: 7px; border-radius: 26px; }
+.d-phone img { border-radius: 20px; }
+.devlabels { display: flex; justify-content: center; gap: 32px; margin-top: 18px; font-size: 13px; color: var(--lilac); flex-wrap: wrap; }
+
+/* ── portals ── */
+.portalnav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); z-index: 10; background: var(--page); border-bottom: 1px solid var(--border); }
+.portalnav .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 12px; }
+.seg { display: inline-flex; padding: 4px; background: #EFE9DF; gap: 4px; }
+.seg button { font: 500 14px var(--font); border: 0; background: transparent; color: var(--muted); padding: 8px 16px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); }
+.count { font-size: 13px; color: var(--muted); }
+.portal { padding-block: clamp(48px, 6vw, 80px) 0; scroll-margin-top: 140px; }
+.pbanner { position: relative; overflow: hidden; background: var(--beige); padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+.pbanner::before { content: ""; position: absolute; inset: 0; background: var(--stripes); }
+.pbanner::after { content: ""; position: absolute; inset: 0; background: var(--wedge); clip-path: polygon(34% 100%, 100% 30%, 100% 100%); opacity: 0.9; }
+.pbanner > * { position: relative; z-index: 1; }
+.pbanner h3 { font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -0.035em; margin-top: 8px; }
+.pbanner p { color: var(--body); margin-top: 8px; max-width: 60ch; font-size: 15px; }
+.pbanner .num { text-align: right; }
+.pbanner .num b { display: block; font-size: clamp(40px, 5vw, 64px); font-weight: 700; line-height: 1; letter-spacing: -0.05em; color: var(--maroon); }
+.pbanner .num small { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.grid { display: grid; gap: 28px 22px; margin-top: 28px; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); }
+.grid.v-tablet { grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); }
+.grid.v-mobile { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }
+.shot > *, .frame { min-width: 0; width: 100%; }
+.shot { display: grid; gap: 10px; text-align: left; background: none; border: 0; padding: 0; cursor: zoom-in; color: inherit; font: inherit; min-width: 0; }
+.frame { position: relative; background: var(--divider); border: 1px solid var(--border); overflow: hidden; aspect-ratio: 16 / 10; }
+.v-tablet .frame { aspect-ratio: 834 / 1112; border: 8px solid #1c1b22; border-radius: 16px; }
+.v-mobile .frame { aspect-ratio: 390 / 844; border: 6px solid #1c1b22; border-radius: 22px; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.5s ease; }
+.shot:hover .frame img { transform: translateY(-2%) scale(1.02); }
+.frame::after { content: "View 3 sizes"; position: absolute; right: 0; bottom: 0; background: var(--ink); color: #fff; font-size: 12px; font-weight: 500; padding: 7px 10px; opacity: 0; transition: opacity 0.2s; }
+.shot:hover .frame::after, .shot:focus-visible .frame::after { opacity: 1; }
+.shot b { font-size: 15px; font-weight: 600; }
+.shot span { font-size: 12px; color: var(--muted); }
+
+/* ── lightbox ── */
+body.lb-open { overflow: hidden; }
+.lb { position: fixed; inset: 0; z-index: 100; background: #EFEBE4; color: var(--ink); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+.lb::before { content: none; }
+.lb > * { position: relative; }
+.lb-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid #DDD6CA; }
+.lb-title { min-width: 0; }
+.lb-title small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); }
+.lb-title b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-title span { font-size: 12px; color: var(--muted); }
+.lb-sizes { display: inline-flex; padding: 4px; gap: 4px; background: #E2DCD1; }
+.lb-sizes button { font: 500 13px var(--font); color: var(--muted); background: transparent; border: 0; padding: 8px 14px; cursor: pointer; }
+.lb-sizes button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1); }
+.lb-ctl { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+.lb-ctl .ct { font-size: 13px; color: var(--muted); margin-right: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lb-ctl button { font: 500 14px var(--font); border: 0; height: 40px; min-width: 40px; padding: 0 14px; cursor: pointer; }
+.lb-ctl .nav { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #D6CFC3; }
+.lb-ctl .nav:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.lb-ctl .close { background: var(--ink); color: #fff; font-weight: 600; }
+.lb-stage { display: flex; align-items: center; justify-content: center; gap: var(--g, 28px); min-height: 0; min-width: 0; overflow: hidden; padding-block: 20px; }
+.lb-stage.stack { flex-direction: column; justify-content: flex-start; overflow-y: auto; overflow-x: hidden; }
+.dev { display: grid; gap: 10px; justify-items: center; flex: none; margin: 0; }
+.dev .shell { background: #1c1b22; box-shadow: 0 24px 50px -22px rgba(41, 37, 29, 0.55); }
+.dev img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; background: #fff; }
+.dev.desktop .shell { padding: 0; border-radius: 10px 10px 0 0; overflow: hidden; }
+.dev.desktop .shell { outline: 1px solid #CFC7BA; }
+.dev.desktop .chrome { height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #D9D1C3; }
+.dev.desktop .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #CFC7BA; }
+.dev.desktop .chrome span { margin-left: 10px; height: 12px; flex: 0 1 40%; background: #fff; }
+.dev.tablet .shell { padding: 10px; border-radius: 22px; }
+.dev.tablet img { border-radius: 10px; }
+.dev.mobile .shell { padding: 7px; border-radius: 28px; }
+.dev.mobile img { border-radius: 21px; }
+.dev figcaption { font-size: 12px; color: var(--muted); }
+.dev.persp { perspective: 2200px; gap: 28px; }
+.dev.persp .tilt { transform: rotateX(14deg) rotateY(-20deg) rotateZ(3deg); transform-style: preserve-3d; transition: transform 0.5s ease; }
+.dev.persp:hover .tilt { transform: rotateX(6deg) rotateY(-8deg) rotateZ(1deg); }
+.dev.persp .shell { background: #fff; outline: 1px solid #CFC7BA; box-shadow: 0 60px 100px -40px rgba(41, 37, 29, 0.6); }
+.dev.persp .chrome { height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #D9D1C3; }
+.dev.persp .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #CFC7BA; }
+.dev.persp .chrome span { margin-left: 10px; height: 12px; flex: 0 1 40%; background: #fff; }
+.dev.persp img { height: auto; aspect-ratio: 16 / 10; }
+.dev figcaption b { color: var(--ink); font-weight: 600; }
+.lb-foot { display: flex; justify-content: center; gap: 20px; font-size: 12px; color: var(--muted); padding-top: 10px; }
+.lb-foot kbd { font: 600 11px var(--font); padding: 2px 6px; border: 1px solid #CFC7BA; background: #fff; color: var(--ink); }
+@media (max-width: 760px) {
+  .lb-bar { grid-template-columns: minmax(0, 1fr) auto; }
+  .lb-sizes { grid-column: 1 / -1; grid-row: 2; justify-self: start; max-width: 100%; overflow-x: auto; }
+  .lb-sizes button { padding: 8px 10px; }
+  .lb-ctl .ct { display: none; }
+  .lb-foot { display: none; }
+  .lb-title b { font-size: 17px; }
+}
+
+footer { background: var(--navy); color: var(--lilac); padding-block: 40px; font-size: 14px; position: relative; overflow: hidden; }
+footer::before { content: ""; position: absolute; inset: 0; background: var(--stripes-dark); }
+footer .wrap { position: relative; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+footer b { color: #fff; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .split, .two { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scale div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pbanner { grid-template-columns: minmax(0, 1fr); }
+  .pbanner .num { text-align: left; }
+  .jump { display: none; }
+}
+/* every grid/flex child may shrink below its content so nothing pushes the page wider */
+.ds > *, .two > *, .panel > *, .kit > *, .kit > * > *, .split > *, .hero-grid > *, .phases > *, .row > * { min-width: 0; }
+.field { flex: 1 1 min(220px, 100%); }
+.kpi { flex: 1 1 min(240px, 100%); }
+.side { flex: 1 1 min(260px, 100%); }
+.btn { white-space: nowrap; }
+@media (max-width: 600px) {
+  section { padding-block: 56px; }
+  .hero { padding-block: 40px 40px; }
+  .hero h1 { font-size: clamp(34px, 10vw, 48px); }
+  .lede, .hero .lede { font-size: 16px; }
+  .facts b { font-size: 32px; }
+  .panel { padding: 18px; }
+  .kit { padding: 14px; }
+  .pbanner { padding: 22px; }
+  .pbanner h3 { font-size: 26px; }
+  .weights b { font-size: 34px; }
+  .badge-float { display: none; }
+  .phone { width: 30%; border-width: 5px; border-radius: 20px; }
+  .lb .views { flex-direction: column; align-items: center; }
+  .lb figure img { max-height: none; max-width: 100%; }
+  .lb header b { font-size: 16px; }
+  .portalnav { top: calc(env(safe-area-inset-top, 0px) + 64px); }
+  .portalnav .wrap { padding-block: 8px; }
+  .seg button { padding: 8px 12px; }
+  .count { display: none; }
+  .outcome .key { display: none; }
+}
+@media (min-width: 1600px) {
+  .wrap { max-width: 1400px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+</style>
+<script>window.SHOTS = [{"slug": "home", "label": "Landing page", "group": "Public site", "path": "/", "views": {"desktop": "01-public-site/01-landing-page/desktop.webp", "tablet": "01-public-site/01-landing-page/tablet.webp", "mobile": "01-public-site/01-landing-page/mobile.webp"}, "mockups": {"perspective": "01-public-site/01-landing-page/perspective.webp", "devices": "01-public-site/01-landing-page/devices.webp"}}, {"slug": "open-positions", "label": "Open positions", "group": "Public site", "path": "/open-positions", "views": {"desktop": "01-public-site/02-open-positions/desktop.webp", "tablet": "01-public-site/02-open-positions/tablet.webp", "mobile": "01-public-site/02-open-positions/mobile.webp"}, "mockups": {"perspective": "01-public-site/02-open-positions/perspective.webp", "devices": "01-public-site/02-open-positions/devices.webp"}}, {"slug": "position-detail", "label": "Position detail", "group": "Public site", "path": "/open-positions/POS-2026-001", "views": {"desktop": "01-public-site/03-position-detail/desktop.webp", "tablet": "01-public-site/03-position-detail/tablet.webp", "mobile": "01-public-site/03-position-detail/mobile.webp"}, "mockups": {"perspective": "01-public-site/03-position-detail/perspective.webp", "devices": "01-public-site/03-position-detail/devices.webp"}}, {"slug": "application-process", "label": "Application process", "group": "Public site", "path": "/application-process", "views": {"desktop": "01-public-site/04-application-process/desktop.webp", "tablet": "01-public-site/04-application-process/tablet.webp", "mobile": "01-public-site/04-application-process/mobile.webp"}, "mockups": {"perspective": "01-public-site/04-application-process/perspective.webp", "devices": "01-public-site/04-application-process/devices.webp"}}, {"slug": "contact", "label": "Contact", "group": "Public site", "path": "/contact", "views": {"desktop": "01-public-site/05-contact/desktop.webp", "tablet": "01-public-site/05-contact/tablet.webp", "mobile": "01-public-site/05-contact/mobile.webp"}, "mockups": {"perspective": "01-public-site/05-contact/perspective.webp", "devices": "01-public-site/05-contact/devices.webp"}}, {"slug": "faq", "label": "FAQ", "group": "Public site", "path": "/faq", "views": {"desktop": "01-public-site/06-faq/desktop.webp", "tablet": "01-public-site/06-faq/tablet.webp", "mobile": "01-public-site/06-faq/mobile.webp"}, "mockups": {"perspective": "01-public-site/06-faq/perspective.webp", "devices": "01-public-site/06-faq/devices.webp"}}, {"slug": "sign-in", "label": "Sign in", "group": "Public site", "path": "/login", "views": {"desktop": "01-public-site/07-sign-in/desktop.webp", "tablet": "01-public-site/07-sign-in/tablet.webp", "mobile": "01-public-site/07-sign-in/mobile.webp"}, "mockups": {"perspective": "01-public-site/07-sign-in/perspective.webp", "devices": "01-public-site/07-sign-in/devices.webp"}}, {"slug": "register", "label": "Create account", "group": "Public site", "path": "/register", "views": {"desktop": "01-public-site/08-create-account/desktop.webp", "tablet": "01-public-site/08-create-account/tablet.webp", "mobile": "01-public-site/08-create-account/mobile.webp"}, "mockups": {"perspective": "01-public-site/08-create-account/perspective.webp", "devices": "01-public-site/08-create-account/devices.webp"}}, {"slug": "forgot-password", "label": "Forgot password", "group": "Public site", "path": "/forgot-password", "views": {"desktop": "01-public-site/09-forgot-password/desktop.webp", "tablet": "01-public-site/09-forgot-password/tablet.webp", "mobile": "01-public-site/09-forgot-password/mobile.webp"}, "mockups": {"perspective": "01-public-site/09-forgot-password/perspective.webp", "devices": "01-public-site/09-forgot-password/devices.webp"}}, {"slug": "reset-password", "label": "Reset password", "group": "Public site", "path": "/reset-password", "views": {"desktop": "01-public-site/10-reset-password/desktop.webp", "tablet": "01-public-site/10-reset-password/tablet.webp", "mobile": "01-public-site/10-reset-password/mobile.webp"}, "mockups": {"perspective": "01-public-site/10-reset-password/perspective.webp", "devices": "01-public-site/10-reset-password/devices.webp"}}, {"slug": "terms", "label": "Terms of Use", "group": "Public site", "path": "/terms-of-use", "views": {"desktop": "01-public-site/11-terms-of-use/desktop.webp", "tablet": "01-public-site/11-terms-of-use/tablet.webp", "mobile": "01-public-site/11-terms-of-use/mobile.webp"}, "mockups": {"perspective": "01-public-site/11-terms-of-use/perspective.webp", "devices": "01-public-site/11-terms-of-use/devices.webp"}}, {"slug": "privacy", "label": "Privacy Policy", "group": "Public site", "path": "/privacy-policy", "views": {"desktop": "01-public-site/12-privacy-policy/desktop.webp", "tablet": "01-public-site/12-privacy-policy/tablet.webp", "mobile": "01-public-site/12-privacy-policy/mobile.webp"}, "mockups": {"perspective": "01-public-site/12-privacy-policy/perspective.webp", "devices": "01-public-site/12-privacy-policy/devices.webp"}}, {"slug": "cookies", "label": "Cookie Policy", "group": "Public site", "path": "/cookie-policy", "views": {"desktop": "01-public-site/13-cookie-policy/desktop.webp", "tablet": "01-public-site/13-cookie-policy/tablet.webp", "mobile": "01-public-site/13-cookie-policy/mobile.webp"}, "mockups": {"perspective": "01-public-site/13-cookie-policy/perspective.webp", "devices": "01-public-site/13-cookie-policy/devices.webp"}}, {"slug": "accessibility", "label": "Accessibility", "group": "Public site", "path": "/accessibility", "views": {"desktop": "01-public-site/14-accessibility/desktop.webp", "tablet": "01-public-site/14-accessibility/tablet.webp", "mobile": "01-public-site/14-accessibility/mobile.webp"}, "mockups": {"perspective": "01-public-site/14-accessibility/perspective.webp", "devices": "01-public-site/14-accessibility/devices.webp"}}, {"slug": "cand-home", "label": "Home", "group": "Candidate", "path": "/candidate/dashboard", "views": {"desktop": "02-candidate/01-home/desktop.webp", "tablet": "02-candidate/01-home/tablet.webp", "mobile": "02-candidate/01-home/mobile.webp"}, "mockups": {"perspective": "02-candidate/01-home/perspective.webp", "devices": "02-candidate/01-home/devices.webp"}}, {"slug": "cand-explore", "label": "Explore internships", "group": "Candidate", "path": "/candidate/explore-internships", "views": {"desktop": "02-candidate/02-explore-internships/desktop.webp", "tablet": "02-candidate/02-explore-internships/tablet.webp", "mobile": "02-candidate/02-explore-internships/mobile.webp"}, "mockups": {"perspective": "02-candidate/02-explore-internships/perspective.webp", "devices": "02-candidate/02-explore-internships/devices.webp"}}, {"slug": "cand-application", "label": "My application", "group": "Candidate", "path": "/candidate/application", "views": {"desktop": "02-candidate/03-my-application/desktop.webp", "tablet": "02-candidate/03-my-application/tablet.webp", "mobile": "02-candidate/03-my-application/mobile.webp"}, "mockups": {"perspective": "02-candidate/03-my-application/perspective.webp", "devices": "02-candidate/03-my-application/devices.webp"}}, {"slug": "cand-caf", "label": "Application form (view-only)", "group": "Candidate", "path": "/candidate/caf-form", "views": {"desktop": "02-candidate/04-application-form-view-only/desktop.webp", "tablet": "02-candidate/04-application-form-view-only/tablet.webp", "mobile": "02-candidate/04-application-form-view-only/mobile.webp"}, "mockups": {"perspective": "02-candidate/04-application-form-view-only/perspective.webp", "devices": "02-candidate/04-application-form-view-only/devices.webp"}}, {"slug": "cand-interview", "label": "Interview", "group": "Candidate", "path": "/candidate/interview", "views": {"desktop": "02-candidate/05-interview/desktop.webp", "tablet": "02-candidate/05-interview/tablet.webp", "mobile": "02-candidate/05-interview/mobile.webp"}, "mockups": {"perspective": "02-candidate/05-interview/perspective.webp", "devices": "02-candidate/05-interview/devices.webp"}}, {"slug": "cand-help", "label": "Help & roadmap", "group": "Candidate", "path": "/candidate/help", "views": {"desktop": "02-candidate/06-help-roadmap/desktop.webp", "tablet": "02-candidate/06-help-roadmap/tablet.webp", "mobile": "02-candidate/06-help-roadmap/mobile.webp"}, "mockups": {"perspective": "02-candidate/06-help-roadmap/perspective.webp", "devices": "02-candidate/06-help-roadmap/devices.webp"}}, {"slug": "cand-profile", "label": "Profile", "group": "Candidate", "path": "/candidate/profile", "views": {"desktop": "02-candidate/07-profile/desktop.webp", "tablet": "02-candidate/07-profile/tablet.webp", "mobile": "02-candidate/07-profile/mobile.webp"}, "mockups": {"perspective": "02-candidate/07-profile/perspective.webp", "devices": "02-candidate/07-profile/devices.webp"}}, {"slug": "cand-settings", "label": "Settings", "group": "Candidate", "path": "/candidate/settings", "views": {"desktop": "02-candidate/08-settings/desktop.webp", "tablet": "02-candidate/08-settings/tablet.webp", "mobile": "02-candidate/08-settings/mobile.webp"}, "mockups": {"perspective": "02-candidate/08-settings/perspective.webp", "devices": "02-candidate/08-settings/devices.webp"}}, {"slug": "cand-caf-edit", "label": "Application form", "group": "Candidate", "path": "/candidate/caf-form", "views": {"desktop": "02-candidate/09-application-form/desktop.webp", "tablet": "02-candidate/09-application-form/tablet.webp", "mobile": "02-candidate/09-application-form/mobile.webp"}, "mockups": {"perspective": "02-candidate/09-application-form/perspective.webp", "devices": "02-candidate/09-application-form/devices.webp"}}, {"slug": "cand-onboarding", "label": "Offer & joining", "group": "Candidate", "path": "/candidate/onboarding", "views": {"desktop": "02-candidate/10-offer-joining/desktop.webp", "tablet": "02-candidate/10-offer-joining/tablet.webp", "mobile": "02-candidate/10-offer-joining/mobile.webp"}, "mockups": {"perspective": "02-candidate/10-offer-joining/perspective.webp", "devices": "02-candidate/10-offer-joining/devices.webp"}}, {"slug": "cand-internship", "label": "My internship", "group": "Candidate", "path": "/candidate/projects", "views": {"desktop": "02-candidate/11-my-internship/desktop.webp", "tablet": "02-candidate/11-my-internship/tablet.webp", "mobile": "02-candidate/11-my-internship/mobile.webp"}, "mockups": {"perspective": "02-candidate/11-my-internship/perspective.webp", "devices": "02-candidate/11-my-internship/devices.webp"}}, {"slug": "cand-certificate", "label": "Certificate", "group": "Candidate", "path": "/candidate/exit-formalities", "views": {"desktop": "02-candidate/12-certificate/desktop.webp", "tablet": "02-candidate/12-certificate/tablet.webp", "mobile": "02-candidate/12-certificate/mobile.webp"}, "mockups": {"perspective": "02-candidate/12-certificate/perspective.webp", "devices": "02-candidate/12-certificate/devices.webp"}}, {"slug": "admin-dashboard", "label": "Dashboard", "group": "Admin", "path": "/admin/dashboard", "views": {"desktop": "03-admin/01-dashboard/desktop.webp", "tablet": "03-admin/01-dashboard/tablet.webp", "mobile": "03-admin/01-dashboard/mobile.webp"}, "mockups": {"perspective": "03-admin/01-dashboard/perspective.webp", "devices": "03-admin/01-dashboard/devices.webp"}}, {"slug": "admin-reports", "label": "Reports & analytics", "group": "Admin", "path": "/admin/reports-analytics", "views": {"desktop": "03-admin/02-reports-analytics/desktop.webp", "tablet": "03-admin/02-reports-analytics/tablet.webp", "mobile": "03-admin/02-reports-analytics/mobile.webp"}, "mockups": {"perspective": "03-admin/02-reports-analytics/perspective.webp", "devices": "03-admin/02-reports-analytics/devices.webp"}}, {"slug": "admin-users", "label": "Users", "group": "Admin", "path": "/admin/user-management", "views": {"desktop": "03-admin/03-users/desktop.webp", "tablet": "03-admin/03-users/tablet.webp", "mobile": "03-admin/03-users/mobile.webp"}, "mockups": {"perspective": "03-admin/03-users/perspective.webp", "devices": "03-admin/03-users/devices.webp"}}, {"slug": "admin-user-create", "label": "Create user", "group": "Admin", "path": "/admin/user-management/create", "views": {"desktop": "03-admin/04-create-user/desktop.webp", "tablet": "03-admin/04-create-user/tablet.webp", "mobile": "03-admin/04-create-user/mobile.webp"}, "mockups": {"perspective": "03-admin/04-create-user/perspective.webp", "devices": "03-admin/04-create-user/devices.webp"}}, {"slug": "admin-roles", "label": "Roles & permissions", "group": "Admin", "path": "/admin/role-permission-management", "views": {"desktop": "03-admin/05-roles-permissions/desktop.webp", "tablet": "03-admin/05-roles-permissions/tablet.webp", "mobile": "03-admin/05-roles-permissions/mobile.webp"}, "mockups": {"perspective": "03-admin/05-roles-permissions/perspective.webp", "devices": "03-admin/05-roles-permissions/devices.webp"}}, {"slug": "admin-role-create", "label": "Create role", "group": "Admin", "path": "/admin/role-permission-management/create", "views": {"desktop": "03-admin/06-create-role/desktop.webp", "tablet": "03-admin/06-create-role/tablet.webp", "mobile": "03-admin/06-create-role/mobile.webp"}, "mockups": {"perspective": "03-admin/06-create-role/perspective.webp", "devices": "03-admin/06-create-role/devices.webp"}}, {"slug": "admin-candidates", "label": "Candidates", "group": "Admin", "path": "/admin/candidate-management", "views": {"desktop": "03-admin/07-candidates/desktop.webp", "tablet": "03-admin/07-candidates/tablet.webp", "mobile": "03-admin/07-candidates/mobile.webp"}, "mockups": {"perspective": "03-admin/07-candidates/perspective.webp", "devices": "03-admin/07-candidates/devices.webp"}}, {"slug": "admin-candidate-detail", "label": "Candidate profile", "group": "Admin", "path": "/admin/candidate-management/824430ba-4c22-4576-a4da-abe4e51f0fbe", "views": {"desktop": "03-admin/08-candidate-profile/desktop.webp", "tablet": "03-admin/08-candidate-profile/tablet.webp", "mobile": "03-admin/08-candidate-profile/mobile.webp"}, "mockups": {"perspective": "03-admin/08-candidate-profile/perspective.webp", "devices": "03-admin/08-candidate-profile/devices.webp"}}, {"slug": "admin-overrides", "label": "Overrides", "group": "Admin", "path": "/admin/override-management", "views": {"desktop": "03-admin/09-overrides/desktop.webp", "tablet": "03-admin/09-overrides/tablet.webp", "mobile": "03-admin/09-overrides/mobile.webp"}, "mockups": {"perspective": "03-admin/09-overrides/perspective.webp", "devices": "03-admin/09-overrides/devices.webp"}}, {"slug": "admin-master", "label": "Master data", "group": "Admin", "path": "/admin/master-data-management", "views": {"desktop": "03-admin/10-master-data/desktop.webp", "tablet": "03-admin/10-master-data/tablet.webp", "mobile": "03-admin/10-master-data/mobile.webp"}, "mockups": {"perspective": "03-admin/10-master-data/perspective.webp", "devices": "03-admin/10-master-data/devices.webp"}}, {"slug": "admin-emails", "label": "Email templates", "group": "Admin", "path": "/admin/email-templates", "views": {"desktop": "03-admin/11-email-templates/desktop.webp", "tablet": "03-admin/11-email-templates/tablet.webp", "mobile": "03-admin/11-email-templates/mobile.webp"}, "mockups": {"perspective": "03-admin/11-email-templates/perspective.webp", "devices": "03-admin/11-email-templates/devices.webp"}}, {"slug": "admin-email-detail", "label": "Edit email template", "group": "Admin", "path": "/admin/email-templates/22", "views": {"desktop": "03-admin/12-edit-email-template/desktop.webp", "tablet": "03-admin/12-edit-email-template/tablet.webp", "mobile": "03-admin/12-edit-email-template/mobile.webp"}, "mockups": {"perspective": "03-admin/12-edit-email-template/perspective.webp", "devices": "03-admin/12-edit-email-template/devices.webp"}}, {"slug": "admin-audit", "label": "Audit log", "group": "Admin", "path": "/admin/audit-logs", "views": {"desktop": "03-admin/13-audit-log/desktop.webp", "tablet": "03-admin/13-audit-log/tablet.webp", "mobile": "03-admin/13-audit-log/mobile.webp"}, "mockups": {"perspective": "03-admin/13-audit-log/perspective.webp", "devices": "03-admin/13-audit-log/devices.webp"}}, {"slug": "admin-settings", "label": "Settings", "group": "Admin", "path": "/admin/settings", "views": {"desktop": "03-admin/14-settings/desktop.webp", "tablet": "03-admin/14-settings/tablet.webp", "mobile": "03-admin/14-settings/mobile.webp"}, "mockups": {"perspective": "03-admin/14-settings/perspective.webp", "devices": "03-admin/14-settings/devices.webp"}}, {"slug": "wfm-dashboard", "label": "Dashboard", "group": "WFM SPOC", "path": "/wfm-spoc/dashboard", "views": {"desktop": "04-wfm-spoc/01-dashboard/desktop.webp", "tablet": "04-wfm-spoc/01-dashboard/tablet.webp", "mobile": "04-wfm-spoc/01-dashboard/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/01-dashboard/perspective.webp", "devices": "04-wfm-spoc/01-dashboard/devices.webp"}}, {"slug": "wfm-reports", "label": "Reports", "group": "WFM SPOC", "path": "/wfm-spoc/reports", "views": {"desktop": "04-wfm-spoc/02-reports/desktop.webp", "tablet": "04-wfm-spoc/02-reports/tablet.webp", "mobile": "04-wfm-spoc/02-reports/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/02-reports/perspective.webp", "devices": "04-wfm-spoc/02-reports/devices.webp"}}, {"slug": "wfm-candidates", "label": "Candidates", "group": "WFM SPOC", "path": "/wfm-spoc/candidates", "views": {"desktop": "04-wfm-spoc/03-candidates/desktop.webp", "tablet": "04-wfm-spoc/03-candidates/tablet.webp", "mobile": "04-wfm-spoc/03-candidates/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/03-candidates/perspective.webp", "devices": "04-wfm-spoc/03-candidates/devices.webp"}}, {"slug": "wfm-candidate-detail", "label": "Candidate profile", "group": "WFM SPOC", "path": "/wfm-spoc/candidates/824430ba-4c22-4576-a4da-abe4e51f0fbe", "views": {"desktop": "04-wfm-spoc/04-candidate-profile/desktop.webp", "tablet": "04-wfm-spoc/04-candidate-profile/tablet.webp", "mobile": "04-wfm-spoc/04-candidate-profile/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/04-candidate-profile/perspective.webp", "devices": "04-wfm-spoc/04-candidate-profile/devices.webp"}}, {"slug": "wfm-assign", "label": "Assign interviewers", "group": "WFM SPOC", "path": "/wfm-spoc/assign-interviewer", "views": {"desktop": "04-wfm-spoc/05-assign-interviewers/desktop.webp", "tablet": "04-wfm-spoc/05-assign-interviewers/tablet.webp", "mobile": "04-wfm-spoc/05-assign-interviewers/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/05-assign-interviewers/perspective.webp", "devices": "04-wfm-spoc/05-assign-interviewers/devices.webp"}}, {"slug": "wfm-interviews", "label": "Interviews", "group": "WFM SPOC", "path": "/wfm-spoc/interview-management", "views": {"desktop": "04-wfm-spoc/06-interviews/desktop.webp", "tablet": "04-wfm-spoc/06-interviews/tablet.webp", "mobile": "04-wfm-spoc/06-interviews/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/06-interviews/perspective.webp", "devices": "04-wfm-spoc/06-interviews/devices.webp"}}, {"slug": "wfm-mentors", "label": "Assign mentors", "group": "WFM SPOC", "path": "/wfm-spoc/mentor-assignment", "views": {"desktop": "04-wfm-spoc/07-assign-mentors/desktop.webp", "tablet": "04-wfm-spoc/07-assign-mentors/tablet.webp", "mobile": "04-wfm-spoc/07-assign-mentors/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/07-assign-mentors/perspective.webp", "devices": "04-wfm-spoc/07-assign-mentors/devices.webp"}}, {"slug": "wfm-demand", "label": "Demand validation", "group": "WFM SPOC", "path": "/wfm-spoc/demand-validation", "views": {"desktop": "04-wfm-spoc/08-demand-validation/desktop.webp", "tablet": "04-wfm-spoc/08-demand-validation/tablet.webp", "mobile": "04-wfm-spoc/08-demand-validation/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/08-demand-validation/perspective.webp", "devices": "04-wfm-spoc/08-demand-validation/devices.webp"}}, {"slug": "wfm-history", "label": "Action history", "group": "WFM SPOC", "path": "/wfm-spoc/action-history", "views": {"desktop": "04-wfm-spoc/09-action-history/desktop.webp", "tablet": "04-wfm-spoc/09-action-history/tablet.webp", "mobile": "04-wfm-spoc/09-action-history/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/09-action-history/perspective.webp", "devices": "04-wfm-spoc/09-action-history/devices.webp"}}, {"slug": "wfm-settings", "label": "Settings", "group": "WFM SPOC", "path": "/wfm-spoc/settings", "views": {"desktop": "04-wfm-spoc/10-settings/desktop.webp", "tablet": "04-wfm-spoc/10-settings/tablet.webp", "mobile": "04-wfm-spoc/10-settings/mobile.webp"}, "mockups": {"perspective": "04-wfm-spoc/10-settings/perspective.webp", "devices": "04-wfm-spoc/10-settings/devices.webp"}}, {"slug": "slh-dashboard", "label": "Dashboard", "group": "Service Line Head", "path": "/service-line-head/dashboard", "views": {"desktop": "05-service-line-head/01-dashboard/desktop.webp", "tablet": "05-service-line-head/01-dashboard/tablet.webp", "mobile": "05-service-line-head/01-dashboard/mobile.webp"}, "mockups": {"perspective": "05-service-line-head/01-dashboard/perspective.webp", "devices": "05-service-line-head/01-dashboard/devices.webp"}}, {"slug": "slh-reports", "label": "Reports", "group": "Service Line Head", "path": "/service-line-head/reports", "views": {"desktop": "05-service-line-head/02-reports/desktop.webp", "tablet": "05-service-line-head/02-reports/tablet.webp", "mobile": "05-service-line-head/02-reports/mobile.webp"}, "mockups": {"perspective": "05-service-line-head/02-reports/perspective.webp", "devices": "05-service-line-head/02-reports/devices.webp"}}, {"slug": "slh-queue", "label": "Approvals queue", "group": "Service Line Head", "path": "/service-line-head/approval-queue", "views": {"desktop": "05-service-line-head/03-approvals-queue/desktop.webp", "tablet": "05-service-line-head/03-approvals-queue/tablet.webp", "mobile": "05-service-line-head/03-approvals-queue/mobile.webp"}, "mockups": {"perspective": "05-service-line-head/03-approvals-queue/perspective.webp", "devices": "05-service-line-head/03-approvals-queue/devices.webp"}}, {"slug": "slh-candidates", "label": "Candidates", "group": "Service Line Head", "path": "/service-line-head/candidates", "views": {"desktop": "05-service-line-head/04-candidates/desktop.webp", "tablet": "05-service-line-head/04-candidates/tablet.webp", "mobile": "05-service-line-head/04-candidates/mobile.webp"}, "mockups": {"perspective": "05-service-line-head/04-candidates/perspective.webp", "devices": "05-service-line-head/04-candidates/devices.webp"}}, {"slug": "slh-candidate-detail", "label": "Candidate details", "group": "Service Line Head", "path": "/service-line-head/candidate-details/824430ba-4c22-4576-a4da-abe4e51f0fbe", "views": {"desktop": "05-service-line-head/05-candidate-details/desktop.webp", "tablet": "05-service-line-head/05-candidate-details/tablet.webp", "mobile": "05-service-line-head/05-candidate-details/mobile.webp"}, "mockups": {"perspective": "05-service-line-head/05-candidate-details/perspective.webp", "devices": "05-service-line-head/05-candidate-details/devices.webp"}}, {"slug": "slh-notifications", "label": "Notifications", "group": "Service Line Head", "path": "/service-line-head/notifications", "views": {"desktop": "05-service-line-head/06-notifications/desktop.webp", "tablet": "05-service-line-head/06-notifications/tablet.webp", "mobile": "05-service-line-head/06-notifications/mobile.webp"}, "mockups": {"perspective": "05-service-line-head/06-notifications/perspective.webp", "devices": "05-service-line-head/06-notifications/devices.webp"}}, {"slug": "slh-history", "label": "Action history", "group": "Service Line Head", "path": "/service-line-head/action-history", "views": {"desktop": "05-service-line-head/07-action-history/desktop.webp", "tablet": "05-service-line-head/07-action-history/tablet.webp", "mobile": "05-service-line-head/07-action-history/mobile.webp"}, "mockups": {"perspective": "05-service-line-head/07-action-history/perspective.webp", "devices": "05-service-line-head/07-action-history/devices.webp"}}, {"slug": "slh-settings", "label": "Settings", "group": "Service Line Head", "path": "/service-line-head/settings", "views": {"desktop": "05-service-line-head/08-settings/desktop.webp", "tablet": "05-service-line-head/08-settings/tablet.webp", "mobile": "05-service-line-head/08-settings/mobile.webp"}, "mockups": {"perspective": "05-service-line-head/08-settings/perspective.webp", "devices": "05-service-line-head/08-settings/devices.webp"}}, {"slug": "int-dashboard", "label": "Dashboard", "group": "Interviewer", "path": "/interviewer/dashboard", "views": {"desktop": "06-interviewer/01-dashboard/desktop.webp", "tablet": "06-interviewer/01-dashboard/tablet.webp", "mobile": "06-interviewer/01-dashboard/mobile.webp"}, "mockups": {"perspective": "06-interviewer/01-dashboard/perspective.webp", "devices": "06-interviewer/01-dashboard/devices.webp"}}, {"slug": "int-reports", "label": "Reports", "group": "Interviewer", "path": "/interviewer/reports", "views": {"desktop": "06-interviewer/02-reports/desktop.webp", "tablet": "06-interviewer/02-reports/tablet.webp", "mobile": "06-interviewer/02-reports/mobile.webp"}, "mockups": {"perspective": "06-interviewer/02-reports/perspective.webp", "devices": "06-interviewer/02-reports/devices.webp"}}, {"slug": "int-schedule", "label": "Interview schedule", "group": "Interviewer", "path": "/interviewer/interview-schedule", "views": {"desktop": "06-interviewer/03-interview-schedule/desktop.webp", "tablet": "06-interviewer/03-interview-schedule/tablet.webp", "mobile": "06-interviewer/03-interview-schedule/mobile.webp"}, "mockups": {"perspective": "06-interviewer/03-interview-schedule/perspective.webp", "devices": "06-interviewer/03-interview-schedule/devices.webp"}}, {"slug": "int-evaluations", "label": "Evaluations", "group": "Interviewer", "path": "/interviewer/interview-evaluation", "views": {"desktop": "06-interviewer/04-evaluations/desktop.webp", "tablet": "06-interviewer/04-evaluations/tablet.webp", "mobile": "06-interviewer/04-evaluations/mobile.webp"}, "mockups": {"perspective": "06-interviewer/04-evaluations/perspective.webp", "devices": "06-interviewer/04-evaluations/devices.webp"}}, {"slug": "int-history", "label": "Interview history", "group": "Interviewer", "path": "/interviewer/interview-history", "views": {"desktop": "06-interviewer/05-interview-history/desktop.webp", "tablet": "06-interviewer/05-interview-history/tablet.webp", "mobile": "06-interviewer/05-interview-history/mobile.webp"}, "mockups": {"perspective": "06-interviewer/05-interview-history/perspective.webp", "devices": "06-interviewer/05-interview-history/devices.webp"}}, {"slug": "int-settings", "label": "Settings", "group": "Interviewer", "path": "/interviewer/settings", "views": {"desktop": "06-interviewer/06-settings/desktop.webp", "tablet": "06-interviewer/06-settings/tablet.webp", "mobile": "06-interviewer/06-settings/mobile.webp"}, "mockups": {"perspective": "06-interviewer/06-settings/perspective.webp", "devices": "06-interviewer/06-settings/devices.webp"}}, {"slug": "ch-dashboard", "label": "Dashboard", "group": "Campus Head", "path": "/campus-head", "views": {"desktop": "07-campus-head/01-dashboard/desktop.webp", "tablet": "07-campus-head/01-dashboard/tablet.webp", "mobile": "07-campus-head/01-dashboard/mobile.webp"}, "mockups": {"perspective": "07-campus-head/01-dashboard/perspective.webp", "devices": "07-campus-head/01-dashboard/devices.webp"}}, {"slug": "ch-reports", "label": "Reports", "group": "Campus Head", "path": "/campus-head/reports", "views": {"desktop": "07-campus-head/02-reports/desktop.webp", "tablet": "07-campus-head/02-reports/tablet.webp", "mobile": "07-campus-head/02-reports/mobile.webp"}, "mockups": {"perspective": "07-campus-head/02-reports/perspective.webp", "devices": "07-campus-head/02-reports/devices.webp"}}, {"slug": "ch-queue", "label": "Approvals queue", "group": "Campus Head", "path": "/campus-head/approval-queue", "views": {"desktop": "07-campus-head/03-approvals-queue/desktop.webp", "tablet": "07-campus-head/03-approvals-queue/tablet.webp", "mobile": "07-campus-head/03-approvals-queue/mobile.webp"}, "mockups": {"perspective": "07-campus-head/03-approvals-queue/perspective.webp", "devices": "07-campus-head/03-approvals-queue/devices.webp"}}, {"slug": "ch-history", "label": "Action history", "group": "Campus Head", "path": "/campus-head/action-history", "views": {"desktop": "07-campus-head/04-action-history/desktop.webp", "tablet": "07-campus-head/04-action-history/tablet.webp", "mobile": "07-campus-head/04-action-history/mobile.webp"}, "mockups": {"perspective": "07-campus-head/04-action-history/perspective.webp", "devices": "07-campus-head/04-action-history/devices.webp"}}, {"slug": "ch-settings", "label": "Settings", "group": "Campus Head", "path": "/campus-head/settings", "views": {"desktop": "07-campus-head/05-settings/desktop.webp", "tablet": "07-campus-head/05-settings/tablet.webp", "mobile": "07-campus-head/05-settings/mobile.webp"}, "mockups": {"perspective": "07-campus-head/05-settings/perspective.webp", "devices": "07-campus-head/05-settings/devices.webp"}}, {"slug": "ct-dashboard", "label": "Final checks", "group": "Campus Team", "path": "/campus-team", "views": {"desktop": "08-campus-team/01-final-checks/desktop.webp", "tablet": "08-campus-team/01-final-checks/tablet.webp", "mobile": "08-campus-team/01-final-checks/mobile.webp"}, "mockups": {"perspective": "08-campus-team/01-final-checks/perspective.webp", "devices": "08-campus-team/01-final-checks/devices.webp"}}, {"slug": "qc-dashboard", "label": "Compliance queue", "group": "Compliance QC", "path": "/compliance-qc", "views": {"desktop": "09-compliance-qc/01-compliance-queue/desktop.webp", "tablet": "09-compliance-qc/01-compliance-queue/tablet.webp", "mobile": "09-compliance-qc/01-compliance-queue/mobile.webp"}, "mockups": {"perspective": "09-compliance-qc/01-compliance-queue/perspective.webp", "devices": "09-compliance-qc/01-compliance-queue/devices.webp"}}, {"slug": "qc-settings", "label": "Settings", "group": "Compliance QC", "path": "/compliance-qc/settings", "views": {"desktop": "09-compliance-qc/02-settings/desktop.webp", "tablet": "09-compliance-qc/02-settings/tablet.webp", "mobile": "09-compliance-qc/02-settings/mobile.webp"}, "mockups": {"perspective": "09-compliance-qc/02-settings/perspective.webp", "devices": "09-compliance-qc/02-settings/devices.webp"}}, {"slug": "od-dashboard", "label": "Dashboard", "group": "Offer Desk", "path": "/offer-desk/dashboard", "views": {"desktop": "10-offer-desk/01-dashboard/desktop.webp", "tablet": "10-offer-desk/01-dashboard/tablet.webp", "mobile": "10-offer-desk/01-dashboard/mobile.webp"}, "mockups": {"perspective": "10-offer-desk/01-dashboard/perspective.webp", "devices": "10-offer-desk/01-dashboard/devices.webp"}}, {"slug": "od-reports", "label": "Reports", "group": "Offer Desk", "path": "/offer-desk/reports", "views": {"desktop": "10-offer-desk/02-reports/desktop.webp", "tablet": "10-offer-desk/02-reports/tablet.webp", "mobile": "10-offer-desk/02-reports/mobile.webp"}, "mockups": {"perspective": "10-offer-desk/02-reports/perspective.webp", "devices": "10-offer-desk/02-reports/devices.webp"}}, {"slug": "od-management", "label": "Offer management", "group": "Offer Desk", "path": "/offer-desk/offer-management", "views": {"desktop": "10-offer-desk/03-offer-management/desktop.webp", "tablet": "10-offer-desk/03-offer-management/tablet.webp", "mobile": "10-offer-desk/03-offer-management/mobile.webp"}, "mockups": {"perspective": "10-offer-desk/03-offer-management/perspective.webp", "devices": "10-offer-desk/03-offer-management/devices.webp"}}, {"slug": "od-release", "label": "Offer release", "group": "Offer Desk", "path": "/offer-desk/offer-release?id=33d01d79-f49e-4ff1-adc5-ea022009b279", "views": {"desktop": "10-offer-desk/04-offer-release/desktop.webp", "tablet": "10-offer-desk/04-offer-release/tablet.webp", "mobile": "10-offer-desk/04-offer-release/mobile.webp"}, "mockups": {"perspective": "10-offer-desk/04-offer-release/perspective.webp", "devices": "10-offer-desk/04-offer-release/devices.webp"}}, {"slug": "od-tracking", "label": "Offer tracking", "group": "Offer Desk", "path": "/offer-desk/offer-tracking", "views": {"desktop": "10-offer-desk/05-offer-tracking/desktop.webp", "tablet": "10-offer-desk/05-offer-tracking/tablet.webp", "mobile": "10-offer-desk/05-offer-tracking/mobile.webp"}, "mockups": {"perspective": "10-offer-desk/05-offer-tracking/perspective.webp", "devices": "10-offer-desk/05-offer-tracking/devices.webp"}}, {"slug": "od-history", "label": "Offer history", "group": "Offer Desk", "path": "/offer-desk/offer-history", "views": {"desktop": "10-offer-desk/06-offer-history/desktop.webp", "tablet": "10-offer-desk/06-offer-history/tablet.webp", "mobile": "10-offer-desk/06-offer-history/mobile.webp"}, "mockups": {"perspective": "10-offer-desk/06-offer-history/perspective.webp", "devices": "10-offer-desk/06-offer-history/devices.webp"}}, {"slug": "od-settings", "label": "Settings", "group": "Offer Desk", "path": "/offer-desk/settings", "views": {"desktop": "10-offer-desk/07-settings/desktop.webp", "tablet": "10-offer-desk/07-settings/tablet.webp", "mobile": "10-offer-desk/07-settings/mobile.webp"}, "mockups": {"perspective": "10-offer-desk/07-settings/perspective.webp", "devices": "10-offer-desk/07-settings/devices.webp"}}, {"slug": "hr-dashboard", "label": "Dashboard", "group": "HR Associate", "path": "/hr-associate", "views": {"desktop": "11-hr-associate/01-dashboard/desktop.webp", "tablet": "11-hr-associate/01-dashboard/tablet.webp", "mobile": "11-hr-associate/01-dashboard/mobile.webp"}, "mockups": {"perspective": "11-hr-associate/01-dashboard/perspective.webp", "devices": "11-hr-associate/01-dashboard/devices.webp"}}, {"slug": "hr-reports", "label": "Reports", "group": "HR Associate", "path": "/hr-associate/reports", "views": {"desktop": "11-hr-associate/02-reports/desktop.webp", "tablet": "11-hr-associate/02-reports/tablet.webp", "mobile": "11-hr-associate/02-reports/mobile.webp"}, "mockups": {"perspective": "11-hr-associate/02-reports/perspective.webp", "devices": "11-hr-associate/02-reports/devices.webp"}}, {"slug": "hr-candidates", "label": "Candidates", "group": "HR Associate", "path": "/hr-associate/candidates", "views": {"desktop": "11-hr-associate/03-candidates/desktop.webp", "tablet": "11-hr-associate/03-candidates/tablet.webp", "mobile": "11-hr-associate/03-candidates/mobile.webp"}, "mockups": {"perspective": "11-hr-associate/03-candidates/perspective.webp", "devices": "11-hr-associate/03-candidates/devices.webp"}}, {"slug": "hr-candidate", "label": "Candidate", "group": "HR Associate", "path": "/hr-associate/candidates/824430ba-4c22-4576-a4da-abe4e51f0fbe", "views": {"desktop": "11-hr-associate/04-candidate/desktop.webp", "tablet": "11-hr-associate/04-candidate/tablet.webp", "mobile": "11-hr-associate/04-candidate/mobile.webp"}, "mockups": {"perspective": "11-hr-associate/04-candidate/perspective.webp", "devices": "11-hr-associate/04-candidate/devices.webp"}}, {"slug": "hr-documents", "label": "Document checks", "group": "HR Associate", "path": "/hr-associate/document-verification", "views": {"desktop": "11-hr-associate/05-document-checks/desktop.webp", "tablet": "11-hr-associate/05-document-checks/tablet.webp", "mobile": "11-hr-associate/05-document-checks/mobile.webp"}, "mockups": {"perspective": "11-hr-associate/05-document-checks/perspective.webp", "devices": "11-hr-associate/05-document-checks/devices.webp"}}, {"slug": "hr-gid", "label": "GID management", "group": "HR Associate", "path": "/hr-associate/gid-management", "views": {"desktop": "11-hr-associate/06-gid-management/desktop.webp", "tablet": "11-hr-associate/06-gid-management/tablet.webp", "mobile": "11-hr-associate/06-gid-management/mobile.webp"}, "mockups": {"perspective": "11-hr-associate/06-gid-management/perspective.webp", "devices": "11-hr-associate/06-gid-management/devices.webp"}}, {"slug": "hr-onboarding", "label": "Onboarding", "group": "HR Associate", "path": "/hr-associate/onboarding", "views": {"desktop": "11-hr-associate/07-onboarding/desktop.webp", "tablet": "11-hr-associate/07-onboarding/tablet.webp", "mobile": "11-hr-associate/07-onboarding/mobile.webp"}, "mockups": {"perspective": "11-hr-associate/07-onboarding/perspective.webp", "devices": "11-hr-associate/07-onboarding/devices.webp"}}, {"slug": "hr-settings", "label": "Settings", "group": "HR Associate", "path": "/hr-associate/settings", "views": {"desktop": "11-hr-associate/08-settings/desktop.webp", "tablet": "11-hr-associate/08-settings/tablet.webp", "mobile": "11-hr-associate/08-settings/mobile.webp"}, "mockups": {"perspective": "11-hr-associate/08-settings/perspective.webp", "devices": "11-hr-associate/08-settings/devices.webp"}}, {"slug": "hub-dashboard", "label": "Dashboard", "group": "Hub TIM", "path": "/hub-tim/dashboard", "views": {"desktop": "12-hub-tim/01-dashboard/desktop.webp", "tablet": "12-hub-tim/01-dashboard/tablet.webp", "mobile": "12-hub-tim/01-dashboard/mobile.webp"}, "mockups": {"perspective": "12-hub-tim/01-dashboard/perspective.webp", "devices": "12-hub-tim/01-dashboard/devices.webp"}}, {"slug": "hub-reports", "label": "Reports", "group": "Hub TIM", "path": "/hub-tim/reports", "views": {"desktop": "12-hub-tim/02-reports/desktop.webp", "tablet": "12-hub-tim/02-reports/tablet.webp", "mobile": "12-hub-tim/02-reports/mobile.webp"}, "mockups": {"perspective": "12-hub-tim/02-reports/perspective.webp", "devices": "12-hub-tim/02-reports/devices.webp"}}, {"slug": "hub-onboarding", "label": "Onboarding", "group": "Hub TIM", "path": "/hub-tim/onboarding", "views": {"desktop": "12-hub-tim/03-onboarding/desktop.webp", "tablet": "12-hub-tim/03-onboarding/tablet.webp", "mobile": "12-hub-tim/03-onboarding/mobile.webp"}, "mockups": {"perspective": "12-hub-tim/03-onboarding/perspective.webp", "devices": "12-hub-tim/03-onboarding/devices.webp"}}, {"slug": "hub-checklist", "label": "Onboarding checklist", "group": "Hub TIM", "path": "/hub-tim/onboarding-checklist", "views": {"desktop": "12-hub-tim/04-onboarding-checklist/desktop.webp", "tablet": "12-hub-tim/04-onboarding-checklist/tablet.webp", "mobile": "12-hub-tim/04-onboarding-checklist/mobile.webp"}, "mockups": {"perspective": "12-hub-tim/04-onboarding-checklist/perspective.webp", "devices": "12-hub-tim/04-onboarding-checklist/devices.webp"}}, {"slug": "hub-assets", "label": "Assets", "group": "Hub TIM", "path": "/hub-tim/assets", "views": {"desktop": "12-hub-tim/05-assets/desktop.webp", "tablet": "12-hub-tim/05-assets/tablet.webp", "mobile": "12-hub-tim/05-assets/mobile.webp"}, "mockups": {"perspective": "12-hub-tim/05-assets/perspective.webp", "devices": "12-hub-tim/05-assets/devices.webp"}}, {"slug": "hub-provisioning", "label": "Asset & access provisioning", "group": "Hub TIM", "path": "/hub-tim/asset-access-provisioning", "views": {"desktop": "12-hub-tim/06-asset-access-provisioning/desktop.webp", "tablet": "12-hub-tim/06-asset-access-provisioning/tablet.webp", "mobile": "12-hub-tim/06-asset-access-provisioning/mobile.webp"}, "mockups": {"perspective": "12-hub-tim/06-asset-access-provisioning/perspective.webp", "devices": "12-hub-tim/06-asset-access-provisioning/devices.webp"}}, {"slug": "hub-access", "label": "System access", "group": "Hub TIM", "path": "/hub-tim/system-access", "views": {"desktop": "12-hub-tim/07-system-access/desktop.webp", "tablet": "12-hub-tim/07-system-access/tablet.webp", "mobile": "12-hub-tim/07-system-access/mobile.webp"}, "mockups": {"perspective": "12-hub-tim/07-system-access/perspective.webp", "devices": "12-hub-tim/07-system-access/devices.webp"}}, {"slug": "hub-inductions", "label": "Inductions", "group": "Hub TIM", "path": "/hub-tim/inductions", "views": {"desktop": "12-hub-tim/08-inductions/desktop.webp", "tablet": "12-hub-tim/08-inductions/tablet.webp", "mobile": "12-hub-tim/08-inductions/mobile.webp"}, "mockups": {"perspective": "12-hub-tim/08-inductions/perspective.webp", "devices": "12-hub-tim/08-inductions/devices.webp"}}, {"slug": "hub-induction-mgmt", "label": "Induction management", "group": "Hub TIM", "path": "/hub-tim/induction-management", "views": {"desktop": "12-hub-tim/09-induction-management/desktop.webp", "tablet": "12-hub-tim/09-induction-management/tablet.webp", "mobile": "12-hub-tim/09-induction-management/mobile.webp"}, "mockups": {"perspective": "12-hub-tim/09-induction-management/perspective.webp", "devices": "12-hub-tim/09-induction-management/devices.webp"}}, {"slug": "rm-dashboard", "label": "Dashboard", "group": "Reporting Manager", "path": "/reporting-manager/dashboard", "views": {"desktop": "13-reporting-manager/01-dashboard/desktop.webp", "tablet": "13-reporting-manager/01-dashboard/tablet.webp", "mobile": "13-reporting-manager/01-dashboard/mobile.webp"}, "mockups": {"perspective": "13-reporting-manager/01-dashboard/perspective.webp", "devices": "13-reporting-manager/01-dashboard/devices.webp"}}, {"slug": "rm-reports", "label": "Reports", "group": "Reporting Manager", "path": "/reporting-manager/reports", "views": {"desktop": "13-reporting-manager/02-reports/desktop.webp", "tablet": "13-reporting-manager/02-reports/tablet.webp", "mobile": "13-reporting-manager/02-reports/mobile.webp"}, "mockups": {"perspective": "13-reporting-manager/02-reports/perspective.webp", "devices": "13-reporting-manager/02-reports/devices.webp"}}, {"slug": "rm-interns", "label": "Assigned interns", "group": "Reporting Manager", "path": "/reporting-manager/assigned-interns", "views": {"desktop": "13-reporting-manager/03-assigned-interns/desktop.webp", "tablet": "13-reporting-manager/03-assigned-interns/tablet.webp", "mobile": "13-reporting-manager/03-assigned-interns/mobile.webp"}, "mockups": {"perspective": "13-reporting-manager/03-assigned-interns/perspective.webp", "devices": "13-reporting-manager/03-assigned-interns/devices.webp"}}, {"slug": "rm-projects", "label": "Project management", "group": "Reporting Manager", "path": "/reporting-manager/project-management", "views": {"desktop": "13-reporting-manager/04-project-management/desktop.webp", "tablet": "13-reporting-manager/04-project-management/tablet.webp", "mobile": "13-reporting-manager/04-project-management/mobile.webp"}, "mockups": {"perspective": "13-reporting-manager/04-project-management/perspective.webp", "devices": "13-reporting-manager/04-project-management/devices.webp"}}, {"slug": "rm-performance", "label": "Performance history", "group": "Reporting Manager", "path": "/reporting-manager/performance-history", "views": {"desktop": "13-reporting-manager/05-performance-history/desktop.webp", "tablet": "13-reporting-manager/05-performance-history/tablet.webp", "mobile": "13-reporting-manager/05-performance-history/mobile.webp"}, "mockups": {"perspective": "13-reporting-manager/05-performance-history/perspective.webp", "devices": "13-reporting-manager/05-performance-history/devices.webp"}}, {"slug": "rm-settings", "label": "Settings", "group": "Reporting Manager", "path": "/reporting-manager/settings", "views": {"desktop": "13-reporting-manager/06-settings/desktop.webp", "tablet": "13-reporting-manager/06-settings/tablet.webp", "mobile": "13-reporting-manager/06-settings/mobile.webp"}, "mockups": {"perspective": "13-reporting-manager/06-settings/perspective.webp", "devices": "13-reporting-manager/06-settings/devices.webp"}}, {"slug": "coo-dashboard", "label": "COO dashboard", "group": "Leadership", "path": "/coo-technical", "views": {"desktop": "14-leadership/01-coo-dashboard/desktop.webp", "tablet": "14-leadership/01-coo-dashboard/tablet.webp", "mobile": "14-leadership/01-coo-dashboard/mobile.webp"}, "mockups": {"perspective": "14-leadership/01-coo-dashboard/perspective.webp", "devices": "14-leadership/01-coo-dashboard/devices.webp"}}, {"slug": "cpo-dashboard", "label": "CPO dashboard", "group": "Leadership", "path": "/cpo-dashboard", "views": {"desktop": "14-leadership/02-cpo-dashboard/desktop.webp", "tablet": "14-leadership/02-cpo-dashboard/tablet.webp", "mobile": "14-leadership/02-cpo-dashboard/mobile.webp"}, "mockups": {"perspective": "14-leadership/02-cpo-dashboard/perspective.webp", "devices": "14-leadership/02-cpo-dashboard/devices.webp"}}];
+window.SHOT_PATH = {"home-desktop": "01-public-site/01-landing-page/desktop.webp", "home-tablet": "01-public-site/01-landing-page/tablet.webp", "home-mobile": "01-public-site/01-landing-page/mobile.webp", "open-positions-desktop": "01-public-site/02-open-positions/desktop.webp", "open-positions-tablet": "01-public-site/02-open-positions/tablet.webp", "open-positions-mobile": "01-public-site/02-open-positions/mobile.webp", "position-detail-desktop": "01-public-site/03-position-detail/desktop.webp", "position-detail-tablet": "01-public-site/03-position-detail/tablet.webp", "position-detail-mobile": "01-public-site/03-position-detail/mobile.webp", "application-process-desktop": "01-public-site/04-application-process/desktop.webp", "application-process-tablet": "01-public-site/04-application-process/tablet.webp", "application-process-mobile": "01-public-site/04-application-process/mobile.webp", "contact-desktop": "01-public-site/05-contact/desktop.webp", "contact-tablet": "01-public-site/05-contact/tablet.webp", "contact-mobile": "01-public-site/05-contact/mobile.webp", "faq-desktop": "01-public-site/06-faq/desktop.webp", "faq-tablet": "01-public-site/06-faq/tablet.webp", "faq-mobile": "01-public-site/06-faq/mobile.webp", "sign-in-desktop": "01-public-site/07-sign-in/desktop.webp", "sign-in-tablet": "01-public-site/07-sign-in/tablet.webp", "sign-in-mobile": "01-public-site/07-sign-in/mobile.webp", "register-desktop": "01-public-site/08-create-account/desktop.webp", "register-tablet": "01-public-site/08-create-account/tablet.webp", "register-mobile": "01-public-site/08-create-account/mobile.webp", "forgot-password-desktop": "01-public-site/09-forgot-password/desktop.webp", "forgot-password-tablet": "01-public-site/09-forgot-password/tablet.webp", "forgot-password-mobile": "01-public-site/09-forgot-password/mobile.webp", "reset-password-desktop": "01-public-site/10-reset-password/desktop.webp", "reset-password-tablet": "01-public-site/10-reset-password/tablet.webp", "reset-password-mobile": "01-public-site/10-reset-password/mobile.webp", "terms-desktop": "01-public-site/11-terms-of-use/desktop.webp", "terms-tablet": "01-public-site/11-terms-of-use/tablet.webp", "terms-mobile": "01-public-site/11-terms-of-use/mobile.webp", "privacy-desktop": "01-public-site/12-privacy-policy/desktop.webp", "privacy-tablet": "01-public-site/12-privacy-policy/tablet.webp", "privacy-mobile": "01-public-site/12-privacy-policy/mobile.webp", "cookies-desktop": "01-public-site/13-cookie-policy/desktop.webp", "cookies-tablet": "01-public-site/13-cookie-policy/tablet.webp", "cookies-mobile": "01-public-site/13-cookie-policy/mobile.webp", "accessibility-desktop": "01-public-site/14-accessibility/desktop.webp", "accessibility-tablet": "01-public-site/14-accessibility/tablet.webp", "accessibility-mobile": "01-public-site/14-accessibility/mobile.webp", "cand-home-desktop": "02-candidate/01-home/desktop.webp", "cand-home-tablet": "02-candidate/01-home/tablet.webp", "cand-home-mobile": "02-candidate/01-home/mobile.webp", "cand-explore-desktop": "02-candidate/02-explore-internships/desktop.webp", "cand-explore-tablet": "02-candidate/02-explore-internships/tablet.webp", "cand-explore-mobile": "02-candidate/02-explore-internships/mobile.webp", "cand-application-desktop": "02-candidate/03-my-application/desktop.webp", "cand-application-tablet": "02-candidate/03-my-application/tablet.webp", "cand-application-mobile": "02-candidate/03-my-application/mobile.webp", "cand-caf-desktop": "02-candidate/04-application-form-view-only/desktop.webp", "cand-caf-tablet": "02-candidate/04-application-form-view-only/tablet.webp", "cand-caf-mobile": "02-candidate/04-application-form-view-only/mobile.webp", "cand-interview-desktop": "02-candidate/05-interview/desktop.webp", "cand-interview-tablet": "02-candidate/05-interview/tablet.webp", "cand-interview-mobile": "02-candidate/05-interview/mobile.webp", "cand-help-desktop": "02-candidate/06-help-roadmap/desktop.webp", "cand-help-tablet": "02-candidate/06-help-roadmap/tablet.webp", "cand-help-mobile": "02-candidate/06-help-roadmap/mobile.webp", "cand-profile-desktop": "02-candidate/07-profile/desktop.webp", "cand-profile-tablet": "02-candidate/07-profile/tablet.webp", "cand-profile-mobile": "02-candidate/07-profile/mobile.webp", "cand-settings-desktop": "02-candidate/08-settings/desktop.webp", "cand-settings-tablet": "02-candidate/08-settings/tablet.webp", "cand-settings-mobile": "02-candidate/08-settings/mobile.webp", "cand-caf-edit-desktop": "02-candidate/09-application-form/desktop.webp", "cand-caf-edit-tablet": "02-candidate/09-application-form/tablet.webp", "cand-caf-edit-mobile": "02-candidate/09-application-form/mobile.webp", "cand-onboarding-desktop": "02-candidate/10-offer-joining/desktop.webp", "cand-onboarding-tablet": "02-candidate/10-offer-joining/tablet.webp", "cand-onboarding-mobile": "02-candidate/10-offer-joining/mobile.webp", "cand-internship-desktop": "02-candidate/11-my-internship/desktop.webp", "cand-internship-tablet": "02-candidate/11-my-internship/tablet.webp", "cand-internship-mobile": "02-candidate/11-my-internship/mobile.webp", "cand-certificate-desktop": "02-candidate/12-certificate/desktop.webp", "cand-certificate-tablet": "02-candidate/12-certificate/tablet.webp", "cand-certificate-mobile": "02-candidate/12-certificate/mobile.webp", "admin-dashboard-desktop": "03-admin/01-dashboard/desktop.webp", "admin-dashboard-tablet": "03-admin/01-dashboard/tablet.webp", "admin-dashboard-mobile": "03-admin/01-dashboard/mobile.webp", "admin-reports-desktop": "03-admin/02-reports-analytics/desktop.webp", "admin-reports-tablet": "03-admin/02-reports-analytics/tablet.webp", "admin-reports-mobile": "03-admin/02-reports-analytics/mobile.webp", "admin-users-desktop": "03-admin/03-users/desktop.webp", "admin-users-tablet": "03-admin/03-users/tablet.webp", "admin-users-mobile": "03-admin/03-users/mobile.webp", "admin-user-create-desktop": "03-admin/04-create-user/desktop.webp", "admin-user-create-tablet": "03-admin/04-create-user/tablet.webp", "admin-user-create-mobile": "03-admin/04-create-user/mobile.webp", "admin-roles-desktop": "03-admin/05-roles-permissions/desktop.webp", "admin-roles-tablet": "03-admin/05-roles-permissions/tablet.webp", "admin-roles-mobile": "03-admin/05-roles-permissions/mobile.webp", "admin-role-create-desktop": "03-admin/06-create-role/desktop.webp", "admin-role-create-tablet": "03-admin/06-create-role/tablet.webp", "admin-role-create-mobile": "03-admin/06-create-role/mobile.webp", "admin-candidates-desktop": "03-admin/07-candidates/desktop.webp", "admin-candidates-tablet": "03-admin/07-candidates/tablet.webp", "admin-candidates-mobile": "03-admin/07-candidates/mobile.webp", "admin-candidate-detail-desktop": "03-admin/08-candidate-profile/desktop.webp", "admin-candidate-detail-tablet": "03-admin/08-candidate-profile/tablet.webp", "admin-candidate-detail-mobile": "03-admin/08-candidate-profile/mobile.webp", "admin-overrides-desktop": "03-admin/09-overrides/desktop.webp", "admin-overrides-tablet": "03-admin/09-overrides/tablet.webp", "admin-overrides-mobile": "03-admin/09-overrides/mobile.webp", "admin-master-desktop": "03-admin/10-master-data/desktop.webp", "admin-master-tablet": "03-admin/10-master-data/tablet.webp", "admin-master-mobile": "03-admin/10-master-data/mobile.webp", "admin-emails-desktop": "03-admin/11-email-templates/desktop.webp", "admin-emails-tablet": "03-admin/11-email-templates/tablet.webp", "admin-emails-mobile": "03-admin/11-email-templates/mobile.webp", "admin-email-detail-desktop": "03-admin/12-edit-email-template/desktop.webp", "admin-email-detail-tablet": "03-admin/12-edit-email-template/tablet.webp", "admin-email-detail-mobile": "03-admin/12-edit-email-template/mobile.webp", "admin-audit-desktop": "03-admin/13-audit-log/desktop.webp", "admin-audit-tablet": "03-admin/13-audit-log/tablet.webp", "admin-audit-mobile": "03-admin/13-audit-log/mobile.webp", "admin-settings-desktop": "03-admin/14-settings/desktop.webp", "admin-settings-tablet": "03-admin/14-settings/tablet.webp", "admin-settings-mobile": "03-admin/14-settings/mobile.webp", "wfm-dashboard-desktop": "04-wfm-spoc/01-dashboard/desktop.webp", "wfm-dashboard-tablet": "04-wfm-spoc/01-dashboard/tablet.webp", "wfm-dashboard-mobile": "04-wfm-spoc/01-dashboard/mobile.webp", "wfm-reports-desktop": "04-wfm-spoc/02-reports/desktop.webp", "wfm-reports-tablet": "04-wfm-spoc/02-reports/tablet.webp", "wfm-reports-mobile": "04-wfm-spoc/02-reports/mobile.webp", "wfm-candidates-desktop": "04-wfm-spoc/03-candidates/desktop.webp", "wfm-candidates-tablet": "04-wfm-spoc/03-candidates/tablet.webp", "wfm-candidates-mobile": "04-wfm-spoc/03-candidates/mobile.webp", "wfm-candidate-detail-desktop": "04-wfm-spoc/04-candidate-profile/desktop.webp", "wfm-candidate-detail-tablet": "04-wfm-spoc/04-candidate-profile/tablet.webp", "wfm-candidate-detail-mobile": "04-wfm-spoc/04-candidate-profile/mobile.webp", "wfm-assign-desktop": "04-wfm-spoc/05-assign-interviewers/desktop.webp", "wfm-assign-tablet": "04-wfm-spoc/05-assign-interviewers/tablet.webp", "wfm-assign-mobile": "04-wfm-spoc/05-assign-interviewers/mobile.webp", "wfm-interviews-desktop": "04-wfm-spoc/06-interviews/desktop.webp", "wfm-interviews-tablet": "04-wfm-spoc/06-interviews/tablet.webp", "wfm-interviews-mobile": "04-wfm-spoc/06-interviews/mobile.webp", "wfm-mentors-desktop": "04-wfm-spoc/07-assign-mentors/desktop.webp", "wfm-mentors-tablet": "04-wfm-spoc/07-assign-mentors/tablet.webp", "wfm-mentors-mobile": "04-wfm-spoc/07-assign-mentors/mobile.webp", "wfm-demand-desktop": "04-wfm-spoc/08-demand-validation/desktop.webp", "wfm-demand-tablet": "04-wfm-spoc/08-demand-validation/tablet.webp", "wfm-demand-mobile": "04-wfm-spoc/08-demand-validation/mobile.webp", "wfm-history-desktop": "04-wfm-spoc/09-action-history/desktop.webp", "wfm-history-tablet": "04-wfm-spoc/09-action-history/tablet.webp", "wfm-history-mobile": "04-wfm-spoc/09-action-history/mobile.webp", "wfm-settings-desktop": "04-wfm-spoc/10-settings/desktop.webp", "wfm-settings-tablet": "04-wfm-spoc/10-settings/tablet.webp", "wfm-settings-mobile": "04-wfm-spoc/10-settings/mobile.webp", "slh-dashboard-desktop": "05-service-line-head/01-dashboard/desktop.webp", "slh-dashboard-tablet": "05-service-line-head/01-dashboard/tablet.webp", "slh-dashboard-mobile": "05-service-line-head/01-dashboard/mobile.webp", "slh-reports-desktop": "05-service-line-head/02-reports/desktop.webp", "slh-reports-tablet": "05-service-line-head/02-reports/tablet.webp", "slh-reports-mobile": "05-service-line-head/02-reports/mobile.webp", "slh-queue-desktop": "05-service-line-head/03-approvals-queue/desktop.webp", "slh-queue-tablet": "05-service-line-head/03-approvals-queue/tablet.webp", "slh-queue-mobile": "05-service-line-head/03-approvals-queue/mobile.webp", "slh-candidates-desktop": "05-service-line-head/04-candidates/desktop.webp", "slh-candidates-tablet": "05-service-line-head/04-candidates/tablet.webp", "slh-candidates-mobile": "05-service-line-head/04-candidates/mobile.webp", "slh-candidate-detail-desktop": "05-service-line-head/05-candidate-details/desktop.webp", "slh-candidate-detail-tablet": "05-service-line-head/05-candidate-details/tablet.webp", "slh-candidate-detail-mobile": "05-service-line-head/05-candidate-details/mobile.webp", "slh-notifications-desktop": "05-service-line-head/06-notifications/desktop.webp", "slh-notifications-tablet": "05-service-line-head/06-notifications/tablet.webp", "slh-notifications-mobile": "05-service-line-head/06-notifications/mobile.webp", "slh-history-desktop": "05-service-line-head/07-action-history/desktop.webp", "slh-history-tablet": "05-service-line-head/07-action-history/tablet.webp", "slh-history-mobile": "05-service-line-head/07-action-history/mobile.webp", "slh-settings-desktop": "05-service-line-head/08-settings/desktop.webp", "slh-settings-tablet": "05-service-line-head/08-settings/tablet.webp", "slh-settings-mobile": "05-service-line-head/08-settings/mobile.webp", "int-dashboard-desktop": "06-interviewer/01-dashboard/desktop.webp", "int-dashboard-tablet": "06-interviewer/01-dashboard/tablet.webp", "int-dashboard-mobile": "06-interviewer/01-dashboard/mobile.webp", "int-reports-desktop": "06-interviewer/02-reports/desktop.webp", "int-reports-tablet": "06-interviewer/02-reports/tablet.webp", "int-reports-mobile": "06-interviewer/02-reports/mobile.webp", "int-schedule-desktop": "06-interviewer/03-interview-schedule/desktop.webp", "int-schedule-tablet": "06-interviewer/03-interview-schedule/tablet.webp", "int-schedule-mobile": "06-interviewer/03-interview-schedule/mobile.webp", "int-evaluations-desktop": "06-interviewer/04-evaluations/desktop.webp", "int-evaluations-tablet": "06-interviewer/04-evaluations/tablet.webp", "int-evaluations-mobile": "06-interviewer/04-evaluations/mobile.webp", "int-history-desktop": "06-interviewer/05-interview-history/desktop.webp", "int-history-tablet": "06-interviewer/05-interview-history/tablet.webp", "int-history-mobile": "06-interviewer/05-interview-history/mobile.webp", "int-settings-desktop": "06-interviewer/06-settings/desktop.webp", "int-settings-tablet": "06-interviewer/06-settings/tablet.webp", "int-settings-mobile": "06-interviewer/06-settings/mobile.webp", "ch-dashboard-desktop": "07-campus-head/01-dashboard/desktop.webp", "ch-dashboard-tablet": "07-campus-head/01-dashboard/tablet.webp", "ch-dashboard-mobile": "07-campus-head/01-dashboard/mobile.webp", "ch-reports-desktop": "07-campus-head/02-reports/desktop.webp", "ch-reports-tablet": "07-campus-head/02-reports/tablet.webp", "ch-reports-mobile": "07-campus-head/02-reports/mobile.webp", "ch-queue-desktop": "07-campus-head/03-approvals-queue/desktop.webp", "ch-queue-tablet": "07-campus-head/03-approvals-queue/tablet.webp", "ch-queue-mobile": "07-campus-head/03-approvals-queue/mobile.webp", "ch-history-desktop": "07-campus-head/04-action-history/desktop.webp", "ch-history-tablet": "07-campus-head/04-action-history/tablet.webp", "ch-history-mobile": "07-campus-head/04-action-history/mobile.webp", "ch-settings-desktop": "07-campus-head/05-settings/desktop.webp", "ch-settings-tablet": "07-campus-head/05-settings/tablet.webp", "ch-settings-mobile": "07-campus-head/05-settings/mobile.webp", "ct-dashboard-desktop": "08-campus-team/01-final-checks/desktop.webp", "ct-dashboard-tablet": "08-campus-team/01-final-checks/tablet.webp", "ct-dashboard-mobile": "08-campus-team/01-final-checks/mobile.webp", "qc-dashboard-desktop": "09-compliance-qc/01-compliance-queue/desktop.webp", "qc-dashboard-tablet": "09-compliance-qc/01-compliance-queue/tablet.webp", "qc-dashboard-mobile": "09-compliance-qc/01-compliance-queue/mobile.webp", "qc-settings-desktop": "09-compliance-qc/02-settings/desktop.webp", "qc-settings-tablet": "09-compliance-qc/02-settings/tablet.webp", "qc-settings-mobile": "09-compliance-qc/02-settings/mobile.webp", "od-dashboard-desktop": "10-offer-desk/01-dashboard/desktop.webp", "od-dashboard-tablet": "10-offer-desk/01-dashboard/tablet.webp", "od-dashboard-mobile": "10-offer-desk/01-dashboard/mobile.webp", "od-reports-desktop": "10-offer-desk/02-reports/desktop.webp", "od-reports-tablet": "10-offer-desk/02-reports/tablet.webp", "od-reports-mobile": "10-offer-desk/02-reports/mobile.webp", "od-management-desktop": "10-offer-desk/03-offer-management/desktop.webp", "od-management-tablet": "10-offer-desk/03-offer-management/tablet.webp", "od-management-mobile": "10-offer-desk/03-offer-management/mobile.webp", "od-release-desktop": "10-offer-desk/04-offer-release/desktop.webp", "od-release-tablet": "10-offer-desk/04-offer-release/tablet.webp", "od-release-mobile": "10-offer-desk/04-offer-release/mobile.webp", "od-tracking-desktop": "10-offer-desk/05-offer-tracking/desktop.webp", "od-tracking-tablet": "10-offer-desk/05-offer-tracking/tablet.webp", "od-tracking-mobile": "10-offer-desk/05-offer-tracking/mobile.webp", "od-history-desktop": "10-offer-desk/06-offer-history/desktop.webp", "od-history-tablet": "10-offer-desk/06-offer-history/tablet.webp", "od-history-mobile": "10-offer-desk/06-offer-history/mobile.webp", "od-settings-desktop": "10-offer-desk/07-settings/desktop.webp", "od-settings-tablet": "10-offer-desk/07-settings/tablet.webp", "od-settings-mobile": "10-offer-desk/07-settings/mobile.webp", "hr-dashboard-desktop": "11-hr-associate/01-dashboard/desktop.webp", "hr-dashboard-tablet": "11-hr-associate/01-dashboard/tablet.webp", "hr-dashboard-mobile": "11-hr-associate/01-dashboard/mobile.webp", "hr-reports-desktop": "11-hr-associate/02-reports/desktop.webp", "hr-reports-tablet": "11-hr-associate/02-reports/tablet.webp", "hr-reports-mobile": "11-hr-associate/02-reports/mobile.webp", "hr-candidates-desktop": "11-hr-associate/03-candidates/desktop.webp", "hr-candidates-tablet": "11-hr-associate/03-candidates/tablet.webp", "hr-candidates-mobile": "11-hr-associate/03-candidates/mobile.webp", "hr-candidate-desktop": "11-hr-associate/04-candidate/desktop.webp", "hr-candidate-tablet": "11-hr-associate/04-candidate/tablet.webp", "hr-candidate-mobile": "11-hr-associate/04-candidate/mobile.webp", "hr-documents-desktop": "11-hr-associate/05-document-checks/desktop.webp", "hr-documents-tablet": "11-hr-associate/05-document-checks/tablet.webp", "hr-documents-mobile": "11-hr-associate/05-document-checks/mobile.webp", "hr-gid-desktop": "11-hr-associate/06-gid-management/desktop.webp", "hr-gid-tablet": "11-hr-associate/06-gid-management/tablet.webp", "hr-gid-mobile": "11-hr-associate/06-gid-management/mobile.webp", "hr-onboarding-desktop": "11-hr-associate/07-onboarding/desktop.webp", "hr-onboarding-tablet": "11-hr-associate/07-onboarding/tablet.webp", "hr-onboarding-mobile": "11-hr-associate/07-onboarding/mobile.webp", "hr-settings-desktop": "11-hr-associate/08-settings/desktop.webp", "hr-settings-tablet": "11-hr-associate/08-settings/tablet.webp", "hr-settings-mobile": "11-hr-associate/08-settings/mobile.webp", "hub-dashboard-desktop": "12-hub-tim/01-dashboard/desktop.webp", "hub-dashboard-tablet": "12-hub-tim/01-dashboard/tablet.webp", "hub-dashboard-mobile": "12-hub-tim/01-dashboard/mobile.webp", "hub-reports-desktop": "12-hub-tim/02-reports/desktop.webp", "hub-reports-tablet": "12-hub-tim/02-reports/tablet.webp", "hub-reports-mobile": "12-hub-tim/02-reports/mobile.webp", "hub-onboarding-desktop": "12-hub-tim/03-onboarding/desktop.webp", "hub-onboarding-tablet": "12-hub-tim/03-onboarding/tablet.webp", "hub-onboarding-mobile": "12-hub-tim/03-onboarding/mobile.webp", "hub-checklist-desktop": "12-hub-tim/04-onboarding-checklist/desktop.webp", "hub-checklist-tablet": "12-hub-tim/04-onboarding-checklist/tablet.webp", "hub-checklist-mobile": "12-hub-tim/04-onboarding-checklist/mobile.webp", "hub-assets-desktop": "12-hub-tim/05-assets/desktop.webp", "hub-assets-tablet": "12-hub-tim/05-assets/tablet.webp", "hub-assets-mobile": "12-hub-tim/05-assets/mobile.webp", "hub-provisioning-desktop": "12-hub-tim/06-asset-access-provisioning/desktop.webp", "hub-provisioning-tablet": "12-hub-tim/06-asset-access-provisioning/tablet.webp", "hub-provisioning-mobile": "12-hub-tim/06-asset-access-provisioning/mobile.webp", "hub-access-desktop": "12-hub-tim/07-system-access/desktop.webp", "hub-access-tablet": "12-hub-tim/07-system-access/tablet.webp", "hub-access-mobile": "12-hub-tim/07-system-access/mobile.webp", "hub-inductions-desktop": "12-hub-tim/08-inductions/desktop.webp", "hub-inductions-tablet": "12-hub-tim/08-inductions/tablet.webp", "hub-inductions-mobile": "12-hub-tim/08-inductions/mobile.webp", "hub-induction-mgmt-desktop": "12-hub-tim/09-induction-management/desktop.webp", "hub-induction-mgmt-tablet": "12-hub-tim/09-induction-management/tablet.webp", "hub-induction-mgmt-mobile": "12-hub-tim/09-induction-management/mobile.webp", "rm-dashboard-desktop": "13-reporting-manager/01-dashboard/desktop.webp", "rm-dashboard-tablet": "13-reporting-manager/01-dashboard/tablet.webp", "rm-dashboard-mobile": "13-reporting-manager/01-dashboard/mobile.webp", "rm-reports-desktop": "13-reporting-manager/02-reports/desktop.webp", "rm-reports-tablet": "13-reporting-manager/02-reports/tablet.webp", "rm-reports-mobile": "13-reporting-manager/02-reports/mobile.webp", "rm-interns-desktop": "13-reporting-manager/03-assigned-interns/desktop.webp", "rm-interns-tablet": "13-reporting-manager/03-assigned-interns/tablet.webp", "rm-interns-mobile": "13-reporting-manager/03-assigned-interns/mobile.webp", "rm-projects-desktop": "13-reporting-manager/04-project-management/desktop.webp", "rm-projects-tablet": "13-reporting-manager/04-project-management/tablet.webp", "rm-projects-mobile": "13-reporting-manager/04-project-management/mobile.webp", "rm-performance-desktop": "13-reporting-manager/05-performance-history/desktop.webp", "rm-performance-tablet": "13-reporting-manager/05-performance-history/tablet.webp", "rm-performance-mobile": "13-reporting-manager/05-performance-history/mobile.webp", "rm-settings-desktop": "13-reporting-manager/06-settings/desktop.webp", "rm-settings-tablet": "13-reporting-manager/06-settings/tablet.webp", "rm-settings-mobile": "13-reporting-manager/06-settings/mobile.webp", "coo-dashboard-desktop": "14-leadership/01-coo-dashboard/desktop.webp", "coo-dashboard-tablet": "14-leadership/01-coo-dashboard/tablet.webp", "coo-dashboard-mobile": "14-leadership/01-coo-dashboard/mobile.webp", "cpo-dashboard-desktop": "14-leadership/02-cpo-dashboard/desktop.webp", "cpo-dashboard-tablet": "14-leadership/02-cpo-dashboard/tablet.webp", "cpo-dashboard-mobile": "14-leadership/02-cpo-dashboard/mobile.webp"};</script>
+</head>
+<body>
+
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brandmark"><i></i>Internship Portal <span>· case study</span></div>
+    <nav class="jump" aria-label="Sections"><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#users">Users</a><a href="#process">Process</a><a href="#journey">Journey</a><a href="#decisions">Decisions</a><a href="#system">System</a><a href="#portals">Screens</a><a href="#outcomes">Outcomes</a></nav>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</div>
+
+<header class="hero on-dark">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker"><i></i>Case study · Product design &amp; front-end</span>
+        <h1>One portal for every step of an <em>internship.</em></h1>
+        <p class="lede">The campus internship platform for Tech Mahindra: one product where candidates always know their next step and twelve teams review, interview, offer and onboard them.</p>
+        <div class="cta"><a class="go" href="#overview">Read the case study</a><a class="ghost" href="#portals">Jump to screens</a></div>
+        <div class="stack-tags"><span>UX &amp; UI</span><span>Design system</span><span>Next.js · React</span><span>Django</span><span>Figma</span></div>
+      </div>
+      <div class="showcase" aria-hidden="true">
+        <div class="win back"><div class="chrome"><i></i><i></i><i></i><span></span></div><img src="shots/03-admin/01-dashboard/desktop.webp" alt=""></div>
+        <div class="win front"><div class="chrome"><i></i><i></i><i></i><span></span></div><img src="shots/02-candidate/01-home/desktop.webp" alt=""></div>
+        <div class="device"><img src="shots/02-candidate/01-home/mobile.webp" alt=""></div>
+        <div class="chip c1"><i>✓</i><div><b>Interview completed</b><small>Next: your offer</small></div></div>
+        <div class="chip c2"><i>12</i><div><b>Role workspaces</b><small>One design system</small></div></div>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b>12</b><small>role workspaces</small></div>
+      <div><b id="f-screens">104</b><small>screens in this case study</small></div>
+      <div><b>3</b><small>breakpoints per screen</small></div>
+      <div><b>AA</b><small>WCAG 2.2 contrast</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="overview">
+    <div class="wrap glance">
+      <div class="head" style="margin:0">
+        <p class="sec-label"><span>01</span>Overview</p>
+        <h2>A single product for a twelve-team hiring process.</h2>
+        <p class="lede">Tech Mahindra runs campus internships across many practice areas. Each application passes through workforce planning, interviews, two levels of approval, compliance, the offer desk, HR and IT before an intern starts. I designed and built the portal that carries an application through all of it, and the design system every screen shares.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>My role</dt><dd>Product design, design system, front-end</dd></div>
+        <div><dt>Platform</dt><dd>Responsive web app</dd></div>
+        <div><dt>Users</dt><dd>Candidates and 12 internal roles</dd></div>
+        <div><dt>Scope</dt><dd id="meta-scope">104 screens, 14 areas</dd></div>
+        <div><dt>Stack</dt><dd>Next.js, React, Tailwind, Django REST</dd></div>
+        <div><dt>Tools</dt><dd>Figma, VS Code, Playwright</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="problem" class="alt">
+    <div class="wrap split">
+      <div class="head" style="margin:0">
+        <p class="sec-label"><span>02</span>Problem</p>
+        <h2>Twelve teams, one candidate, no shared picture.</h2>
+        <p class="lede">Applications moved through spreadsheets and email between workforce planners, interviewers, department heads, compliance, the offer desk and HR. Candidates rarely knew where they stood, and every team rebuilt the same status in its own tool.</p>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:8px">Design goals</p>
+        <div class="pillars">
+          <div class="pillar"><i>1</i><div><h3>Candidates always know the next step</h3><p>One card on the home screen with the single thing to do, in plain words.</p></div></div>
+          <div class="pillar"><i>2</i><div><h3>Every team gets the same dashboard</h3><p>Banner, four numbers, tabs, a queue and one primary action per row. Learn one portal, know them all.</p></div></div>
+          <div class="pillar"><i>3</i><div><h3>One workflow behind every screen</h3><p>A single state machine drives screens, emails and reports, with a full audit trail.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="users">
+    <div class="wrap">
+      <div class="head">
+        <p class="sec-label"><span>03</span>Users</p>
+        <h2>Busy people who open the portal to do one thing.</h2>
+        <p class="lede">Most users are not technical and visit for a single task. Every screen had to answer "what do I do now?" without training.</p>
+      </div>
+      <div class="users">
+        <div class="utabs" role="tablist" aria-label="User groups">
+          <button role="tab" type="button" aria-selected="true" data-u="0">Candidate<small>Students applying</small></button>
+          <button role="tab" type="button" aria-selected="false" data-u="1">Reviewers<small>WFM SPOC, heads, interviewers</small></button>
+          <button role="tab" type="button" aria-selected="false" data-u="2">Joining teams<small>Offer Desk, HR, Hub TIM</small></button>
+          <button role="tab" type="button" aria-selected="false" data-u="3">Admin<small>Runs the platform</small></button>
+        </div>
+        <div class="upanel" id="upanel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <p class="sec-label"><span>04</span>Process</p>
+        <h2>From a tangle of hand-offs to one mapped workflow.</h2>
+      </div>
+      <ol class="process">
+        <li><b>Map</b><p>Walked the real hand-offs with each team and listed every state an application can be in.</p><small>18 workflow states</small></li>
+        <li><b>Define</b><p>Turned the states into one journey per role and wrote the plain-language copy for each step.</p><small>16 journey steps</small></li>
+        <li><b>Design</b><p>Built a TechM-branded system first, then one dashboard pattern that every role reuses.</p><small>23 colour tokens</small></li>
+        <li><b>Build</b><p>Implemented the screens in Next.js on a Django REST API, with emails at every step.</p><small>12 role workspaces</small></li>
+        <li><b>Validate</b><p>Checked every screen at three sizes and against WCAG 2.2 AA, and fixed what broke.</p><small>3 breakpoints</small></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="ia">
+    <div class="wrap">
+      <div class="head">
+        <p class="sec-label"><span>05</span>Information architecture</p>
+        <h2>Three doors, one workflow underneath.</h2>
+        <p class="lede">The public site leads to the candidate portal; internal teams each get their own workspace; admins configure everything. Pick an area to jump to its screens.</p>
+      </div>
+      <div class="ia" id="ia-grid"></div>
+    </div>
+  </section>
+
+  <section id="journey" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <p class="sec-label"><span>06</span>Journey</p>
+        <h2>Five phases, seven teams, one application.</h2>
+        <p class="lede">Every team owns a clear set of steps and hands the application on when its decision is made. Steps in red are the ones the candidate does.</p>
+      </div>
+      <div class="journey" style="margin-top:0">
+        <ol class="phases">
+          <li class="phase first">
+            <div class="ph-top"><span class="n">Phase 1</span><b>Apply</b></div>
+            <ol class="ph-steps"><li class="you">Register and verify email<small>Candidate</small></li><li class="you">Fill the application form<small>Candidate</small></li><li class="you">Submit<small>Candidate</small></li></ol>
+            <div class="ph-gate"><i></i>Moves on when <b>submitted</b></div>
+          </li>
+          <li class="phase">
+            <div class="ph-top"><span class="n">Phase 2</span><b>Selection</b></div>
+            <ol class="ph-steps"><li>Review the application<small>WFM SPOC</small></li><li>Book the interview<small>WFM SPOC</small></li><li>Interview and scorecard<small>Interviewer</small></li></ol>
+            <div class="ph-gate"><i></i>Moves on when <b>selected</b></div>
+          </li>
+          <li class="phase">
+            <div class="ph-top"><span class="n">Phase 3</span><b>Checks &amp; offer</b></div>
+            <ol class="ph-steps"><li>Final checks (QC)<small>Campus Team</small></li><li>Prepare and release the offer letter<small>Offer Desk</small></li><li>Track the reply<small>Offer Desk</small></li></ol>
+            <div class="ph-gate"><i></i>Moves on with the <b>offer email</b></div>
+          </li>
+          <li class="phase">
+            <div class="ph-top"><span class="n">Phase 4</span><b>Joining</b></div>
+            <ol class="ph-steps"><li class="you">Accept the offer<small>Candidate</small></li><li class="you">Upload joining documents<small>Candidate</small></li><li>Check documents<small>HR Associate</small></li><li>Record the GID<small>HR Associate</small></li><li>Finish onboarding<small>HR Associate</small></li></ol>
+            <div class="ph-gate"><i></i>Moves on with the <b>welcome email + GID</b></div>
+          </li>
+          <li class="phase">
+            <div class="ph-top"><span class="n">Phase 5</span><b>Internship</b></div>
+            <ol class="ph-steps"><li>30-day review and project report<small>Reporting manager</small></li><li>Internship completed<small>Reporting manager</small></li></ol>
+            <div class="ph-gate"><i></i>Ends with the <b>certificate</b></div>
+          </li>
+        </ol>
+        <div class="outcome"><div><b>16 steps from sign-up to certificate</b><br><span>Any “no” closes the application with an email; a document problem goes back to the candidate to fix.</span></div><div class="key"><em>Candidate</em><em class="t">Internal team</em></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="wrap">
+      <div class="head">
+        <p class="sec-label"><span>07</span>Key decisions</p>
+        <h2>Six decisions that shaped the product.</h2>
+        <p class="lede">Each one solved a problem we saw in the old process. Select a decision to see it in the product.</p>
+      </div>
+      <div class="decisions">
+        <div class="dlist" role="tablist" aria-label="Design decisions" id="dlist"></div>
+        <div class="dview" id="dview"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="system">
+    <div class="wrap">
+      <div class="head">
+        <p class="sec-label"><span>08</span>Design system</p>
+        <h2>Square, warm and quiet, so the next action is the loudest thing on screen.</h2>
+        <p class="lede">Built on the Tech Mahindra brand: one red for action, maroon and navy for structure, warm neutrals for everything else. Square corners, borders instead of shadows, Poppins at three weights, WCAG 2.2 AA contrast.</p>
+      </div>
+      <div class="ds">
+        <div class="panel">
+          <div class="panel-head"><h3>Colour</h3><p>23 variables. Red is reserved for the one primary action per view; status always pairs colour with a word.</p></div>
+          <div class="label">Brand</div>
+          <div class="swatches">
+            <div class="sw"><i style="background:#E31837"></i><div><b>Red</b><small>#E31837 · 4.7:1</small></div></div>
+            <div class="sw"><i style="background:#C3122D"></i><div><b>Red hover</b><small>#C3122D · 6.1:1</small></div></div>
+            <div class="sw"><i style="background:#5C0029"></i><div><b>Maroon</b><small>#5C0029 · 14:1</small></div></div>
+            <div class="sw"><i style="background:#0A0838"></i><div><b>Navy</b><small>#0A0838 · sidebars</small></div></div>
+            <div class="sw"><i style="background:#F8B4A3"></i><div><b>Peach</b><small>#F8B4A3 · on dark</small></div></div>
+          </div>
+          <div class="label">Surfaces and text</div>
+          <div class="swatches">
+            <div class="sw"><i style="background:#FBF9F5;border-bottom:1px solid #EFE9DF"></i><div><b>Page</b><small>#FBF9F5</small></div></div>
+            <div class="sw"><i style="background:#F5F0E8"></i><div><b>Beige</b><small>#F5F0E8 · banners</small></div></div>
+            <div class="sw"><i style="background:#E5DFD3"></i><div><b>Border</b><small>#E5DFD3</small></div></div>
+            <div class="sw"><i style="background:#111111"></i><div><b>Ink</b><small>#111111 · 18:1</small></div></div>
+            <div class="sw"><i style="background:#5F574A"></i><div><b>Muted</b><small>#5F574A · 7.1:1</small></div></div>
+          </div>
+          <div class="label">Status</div>
+          <div class="swatches">
+            <div class="sw"><i style="background:#1E7A46"></i><div><b>Done</b><small>#1E6B3F on #E4F2E9</small></div></div>
+            <div class="sw"><i style="background:#8A5A00"></i><div><b>Waiting</b><small>#8A5A00 on #FDF3DC</small></div></div>
+            <div class="sw"><i style="background:#B3122C"></i><div><b>Needs action</b><small>#B3122C on #FDECEF</small></div></div>
+            <div class="sw"><i style="background:#1F5FA8"></i><div><b>Info</b><small>#1F5FA8 on #E7F1FB</small></div></div>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="panel">
+            <div class="panel-head"><h3>Type scale</h3><p>Poppins only, tight tracking on headings.</p></div>
+            <div class="scale">
+              <div><small>Display · 52 / 600</small><span style="font-size:clamp(30px,4vw,52px);font-weight:600;letter-spacing:-0.035em;line-height:1.05">Start your internship</span></div>
+              <div><small>Banner · 34 / 600</small><span style="font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-0.03em;line-height:1.1">Welcome back, Priya</span></div>
+              <div><small>Card · 22 / 600</small><span style="font-size:22px;font-weight:600;letter-spacing:-0.02em">Your interview is on 18 Nov</span></div>
+              <div><small>Section · 17 / 600</small><span style="font-size:17px;font-weight:600">Internship details</span></div>
+              <div><small>Body · 15 / 400</small><span style="font-size:15px;color:#3A332A">Nothing for you to do right now. Reviews usually take 2–3 working days.</span></div>
+              <div><small>Eyebrow · 12 / 600</small><span style="font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#E31837">Your next step</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Three weights</h3><p>Regular for reading, Medium for labels, SemiBold for anything you act on.</p></div>
+            <div class="weights">
+              <div><b style="font-weight:400">Aa</b><small>Regular 400</small></div>
+              <div><b style="font-weight:500">Aa</b><small>Medium 500</small></div>
+              <div><b style="font-weight:600">Aa</b><small>SemiBold 600</small></div>
+            </div>
+            <div class="label">Spacing · 4 px grid</div>
+            <div class="spacing" aria-label="Spacing scale"><div><i style="width:4px;height:4px"></i>4</div><div><i style="width:8px;height:8px"></i>8</div><div><i style="width:12px;height:12px"></i>12</div><div><i style="width:16px;height:16px"></i>16</div><div><i style="width:24px;height:24px"></i>24</div><div><i style="width:32px;height:32px"></i>32</div><div><i style="width:40px;height:40px"></i>40</div><div><i style="width:56px;height:56px"></i>56</div></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Brand rules</h3><p>The handful of decisions that make every screen read as one product.</p></div>
+          <div class="rules">
+            <div class="rule"><div class="demo"><span style="width:70px;height:44px;background:#E31837"></span><span style="width:44px;height:44px;border-radius:50%;background:#5C0029"></span></div><b>Square, except people</b><small>Radius 0; circles only for avatars, dots and progress.</small></div>
+            <div class="rule"><div class="demo"><span style="width:130px;height:56px;background:#fff;border:1px solid #E5DFD3"></span></div><b>Border, not shadow</b><small>Cards sit flat; shadows only on what floats.</small></div>
+            <div class="rule"><div class="demo"><span style="width:130px;height:56px;background:#F5F0E8 repeating-linear-gradient(90deg,rgba(41,37,29,.09) 0 1px,transparent 1px 14px);position:relative;overflow:hidden"><span style="position:absolute;inset:0;background:#EBE3D6;clip-path:polygon(30% 100%,100% 35%,100% 100%)"></span></span></div><b>Pin stripes and a wedge</b><small>The signature banner on every page.</small></div>
+            <div class="rule"><div class="demo"><span style="font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid #E31837;padding-bottom:3px">View my application</span></div><b>One red action</b><small>Everything else is white, outlined or a text link.</small></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>Components, live</h3><p>The shared components, rebuilt here in the product's own styles. Try the tabs and the fields.</p></div>
+          <div class="kit">
+            <div class="banner"><small>HR Associate Portal</small><b>Onboarding</b><span style="font-size:14px;color:#29251D">2 candidates have verified documents and a GID.</span></div>
+            <div><div class="label" style="margin-bottom:10px">Buttons</div><div class="row"><button class="btn primary" type="button">Finish onboarding</button><button class="btn secondary" type="button">Check documents</button><button class="btn dark" type="button">Sign in</button><button class="btn primary" type="button" disabled>Saving…</button></div></div>
+            <div><div class="label" style="margin-bottom:10px">Line fields</div><div class="row" style="align-items:flex-start"><div class="field"><label for="f1">Full name *</label><input id="f1" value="Priya Patel"></div><div class="field err"><label for="f2">Email address *</label><input id="f2" value="priya@college"><small>Enter an email like name@college.edu</small></div></div></div>
+            <div><div class="label" style="margin-bottom:10px">Status and tabs</div><div class="row"><span class="badge ok">Verified</span><span class="badge wait">Needs a GID</span><span class="badge act">Ready to finish</span><span class="badge neu">Checking documents</span></div>
+              <div class="tabs" role="tablist" style="margin-top:20px"><button role="tab" aria-selected="true" type="button">Ready to finish <em>2</em></button><button role="tab" aria-selected="false" type="button">In progress <em>4</em></button><button role="tab" aria-selected="false" type="button">Onboarded <em>8</em></button></div></div>
+            <div class="row" style="align-items:stretch">
+              <div class="kpi"><span class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E31837" stroke-width="2" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4L12 14l-3-3"/></svg></span><div><small>Ready to finish</small><b>12</b><span>3 start within 7 days</span></div></div>
+              <nav class="side" aria-label="Sample sidebar"><small>MENU</small><a class="on" href="#system">Home</a><a href="#system">Explore internships</a><a href="#system">My application</a><a class="lock" href="#system">Offer &amp; joining <svg style="margin-left:auto" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-label="locked"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg></a></nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="devices" class="on-dark">
+    <div class="wrap">
+      <div class="head">
+        <p class="sec-label"><span>09</span>Responsive</p>
+        <h2>Designed at 1440, checked at 834 and 390.</h2>
+        <p class="lede">The sidebar folds into a drawer on tablet and phone, KPI rows go two by two, and tables turn into stacked cards.</p>
+      </div>
+      <div class="devices">
+        <div class="d-desk"><div class="screen"><div class="bar"><i></i><i></i><i></i></div><img src="shots/02-candidate/01-home/desktop.webp" alt="Candidate home on desktop" loading="lazy"></div><div class="base"></div></div>
+        <div class="d-tab"><img src="shots/02-candidate/01-home/tablet.webp" alt="Candidate home on tablet" loading="lazy"></div>
+        <div class="d-phone"><img src="shots/02-candidate/01-home/mobile.webp" alt="Candidate home on a phone" loading="lazy"></div>
+      </div>
+      <div class="devlabels"><span>Desktop · 1440 px</span><span>Tablet · 834 px</span><span>Phone · 390 px</span></div>
+    </div>
+  </section>
+
+  <section id="portals" style="padding-block:clamp(64px, 9vw, 112px) 0">
+    <div class="wrap"><div class="head" style="margin-bottom:24px"><p class="sec-label"><span>10</span>Every screen</p><h2>The whole product, portal by portal.</h2><p class="lede">Captured from the running app with fictional demo data. Switch the size, then open any screen to compare all three versions.</p></div></div>
+    <div class="portalnav">
+      <div class="wrap">
+        <div class="seg" role="group" aria-label="Screen size">
+          <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-view="tablet" aria-pressed="false">Tablet</button>
+          <button type="button" data-view="mobile" aria-pressed="false">Mobile</button>
+        </div>
+        <span class="count" id="count">Loading screens…</span>
+      </div>
+    </div>
+    <div class="wrap" id="gallery"></div>
+  </section>
+
+  <section id="outcomes">
+    <div class="wrap">
+      <div class="head">
+        <p class="sec-label"><span>11</span>Outcomes</p>
+        <h2>What shipped.</h2>
+      </div>
+      <div class="results">
+        <div class="result"><b>1</b><span>Product instead of many tools</span><p>Every team works on the same application record, with its full history in one audit log.</p></div>
+        <div class="result"><b>12</b><span>Role workspaces on one pattern</span><p>Banner, numbers, tabs, queue and one action: new roles are a configuration, not a redesign.</p></div>
+        <div class="result"><b>14</b><span>Emails, one per step</span><p>Candidates hear about every decision; admins can edit, test or pause each email.</p></div>
+      </div>
+      <div class="learn">
+        <div><h3>Plain words beat labels</h3><p>Replacing internal state codes with sentences like "Your offer is being prepared" did more for clarity than any visual change.</p></div>
+        <div><h3>A pattern scales better than pages</h3><p>Designing one dashboard pattern first made twelve portals consistent and fast to build.</p></div>
+        <div><h3>Test at three sizes from day one</h3><p>Capturing every screen at desktop, tablet and phone caught layout bugs long before users did.</p></div>
+      </div>
+      <div class="next"><b>See every screen at all three sizes.</b><a href="#portals">Browse the screens</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Internship Portal</b> · case study. Screens captured from the running product with fictional demo data.</span>
+    <span>Next.js 16 · React 19 · Tailwind CSS · Django 5 · Figma</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-bar">
+    <div class="lb-title"><small id="lb-group"></small><b id="lb-title"></b><span id="lb-path"></span></div>
+    <div class="lb-sizes" role="group" aria-label="Size">
+      <button type="button" data-size="all" aria-pressed="true">All</button>
+      <button type="button" data-size="desktop" aria-pressed="false">Desktop</button>
+      <button type="button" data-size="tablet" aria-pressed="false">Tablet</button>
+      <button type="button" data-size="mobile" aria-pressed="false">Phone</button>
+      <button type="button" data-size="perspective" aria-pressed="false">Perspective</button>
+    </div>
+    <div class="lb-ctl"><span class="ct" id="lb-count"></span><button class="nav" type="button" id="lb-prev" aria-label="Previous screen">←</button><button class="nav" type="button" id="lb-next" aria-label="Next screen">→</button><button class="close" type="button" id="lb-close">Close</button></div>
+  </div>
+  <div class="lb-stage" id="lb-views"></div>
+  <div class="lb-foot"><span><kbd>←</kbd> <kbd>→</kbd> previous / next</span><span><kbd>1</kbd>–<kbd>5</kbd> change view</span><span><kbd>Esc</kbd> close</span></div>
+</div>
+
+<script>
+(() => {
+  const ORDER = ['Public site', 'Candidate', 'Admin', 'WFM SPOC', 'Service Line Head', 'Interviewer', 'Campus Head', 'Campus Team', 'Compliance QC', 'Offer Desk', 'HR Associate', 'Hub TIM', 'Reporting Manager', 'Leadership'];
+  const ABOUT = {
+    'Public site': ['Discover and apply', 'Landing page, live open positions with filters, the application process, policies, and one shared card layout for every sign-in screen.'],
+    'Candidate': ['The candidate journey', 'A home screen with one next step, a three-step application form, the full journey by phase, interview details, offer and joining, the internship and the certificate.'],
+    'Admin': ['Run the platform', 'Users and roles, every candidate, stage overrides, master data, editable email templates with send tests, reports and the audit log.'],
+    'WFM SPOC': ['First review and booking', 'Approve applications, book interviewers by hand, assign mentors, validate demand, with reports and a full action history.'],
+    'Service Line Head': ['Department approval', 'An approvals queue with the interview result in place, single or bulk decisions, candidates and reports for the service line.'],
+    'Interviewer': ['Interview and score', 'Today’s interviews with join links, scorecards that lock on submit, history and personal reports.'],
+    'Campus Head': ['Final approval', 'The last approval before final checks, across every service line.'],
+    'Campus Team': ['Final checks', 'Compliance and detail checks before an offer is prepared.'],
+    'Compliance QC': ['Document compliance', 'Country-aware document checks; India skips right-to-work and visa.'],
+    'Offer Desk': ['Offers', 'Prepare offers with a live preview of the real PDF letter, release them by email, track replies and keep every version.'],
+    'HR Associate': ['Onboarding', 'Verify joining documents, record the Global ID and finish onboarding with a welcome email.'],
+    'Hub TIM': ['IT and induction', 'Laptops, system access and induction for new joiners.'],
+    'Reporting Manager': ['Mentoring', 'Assigned interns, projects, milestone reviews and performance history.'],
+    'Leadership': ['Programme view', 'Executive dashboards for technical and non-technical internships.'],
+  };
+  let view = 'desktop', data = [], openIdx = -1, lastFocus = null;
+  try { const v = localStorage.getItem('cs-view'); if (v) view = v; } catch (e) {}
+  const shot = (slug, v) => 'shots/' + ((window.SHOT_PATH && window.SHOT_PATH[slug + '-' + v]) || (slug + '-' + v + '.webp'));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const slugify = (g) => 'p-' + g.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const lb = document.getElementById('lb');
+
+  function render() {
+    document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    const groups = new Map(ORDER.map((g) => [g, []]));
+    data.forEach((s, i) => { if (!groups.has(s.group)) groups.set(s.group, []); groups.get(s.group).push([s, i]); });
+    let html = '';
+    for (const [g, items] of groups) {
+      if (!items.length) continue;
+      const [title, about] = ABOUT[g] || [g, ''];
+      html += `<section class="portal" id="${slugify(g)}" aria-labelledby="${slugify(g)}-h">
+        <div class="pbanner"><div><p class="eyebrow">${esc(g)}${g === 'Public site' ? '' : ' portal'}</p><h3 id="${slugify(g)}-h">${esc(title)}</h3><p>${esc(about)}</p></div>
+        <div class="num"><b>${items.length}</b><small>${items.length === 1 ? 'screen' : 'screens'}</small></div></div>
+        <div class="grid v-${view}">` +
+        items.map(([s, i]) => `<button class="shot" type="button" data-i="${i}"><div class="frame"><img loading="lazy" src="shots/${esc(s.views[view])}" alt="${esc(g)}: ${esc(s.label)}, ${view}"></div><b>${esc(s.label)}</b><span>${esc(s.path.split('?')[0])}</span></button>`).join('') +
+        '</div></section>';
+    }
+    document.getElementById('gallery').innerHTML = html;
+    document.getElementById('count').textContent = `${data.length} screens · ${[...groups.values()].filter((x) => x.length).length} areas · ${data.length * 3} images`;
+  }
+  const RATIO = { desktop: 900 / 1440, tablet: 1112 / 834, mobile: 844 / 390 };
+  const PX = { desktop: 1440, tablet: 834, mobile: 390 };
+  let lbSize = 'all';
+  function layout() {
+    if (lb.hidden || openIdx < 0) return;
+    const stage = document.getElementById('lb-views');
+    if (lbSize === 'perspective') {
+      stage.classList.remove('stack');
+      const w = Math.min(stage.clientWidth * 0.78, (stage.clientHeight - 90) * 1.6 * 0.95, 1100);
+      const sh = stage.querySelector('.shell'); if (sh) sh.style.width = w + 'px';
+      return;
+    }
+    const W = stage.clientWidth, H = stage.clientHeight - 40 - 26; // padding + caption
+    const sizes = lbSize === 'all' ? ['desktop', 'tablet', 'mobile'] : [lbSize];
+    const gap = W < 700 ? 16 : 28;
+    const extraW0 = { desktop: 0, tablet: 20, mobile: 14 };
+    const stack = sizes.length > 1 && W < 760;
+    stage.classList.toggle('stack', stack);
+    if (stack) { // narrow screens: one under the other, each as wide as makes sense
+      const share = { desktop: 1, tablet: 0.72, mobile: 0.5 };
+      stage.style.setProperty('--g', '28px');
+      stage.querySelectorAll('.dev').forEach((d) => {
+        const s = d.dataset.size, w = Math.min(W * share[s], 520) - extraW0[s];
+        d.querySelector('.shell').style.width = (w + extraW0[s]) + 'px';
+        d.querySelector('img').style.height = (w * RATIO[s]) + 'px';
+      });
+      return;
+    }
+    // frame extras: desktop chrome 24px tall; tablet 20px border; phone 14px
+    const extraW = { desktop: 0, tablet: 20, mobile: 14 }, extraH = { desktop: 24, tablet: 20, mobile: 14 };
+    // find the largest common screen height h so every frame fits side by side
+    const fixedW = gap * (sizes.length - 1) + sizes.reduce((sum, s) => sum + extraW[s], 0) + 8;
+    let h = Math.min(H, (W - fixedW) / sizes.reduce((sum, s) => sum + 1 / RATIO[s], 0));
+    h = Math.max(120, Math.min(h, H - 24));
+    stage.style.setProperty('--g', gap + 'px');
+    stage.querySelectorAll('.dev').forEach((d) => {
+      const s = d.dataset.size, w = h / RATIO[s];
+      const sh = d.querySelector('.shell');
+      sh.style.width = (w + extraW[s]) + 'px';
+      d.querySelector('img').style.height = h + 'px';
+    });
+  }
+  function paint() {
+    const s = data[openIdx];
+    document.getElementById('lb-group').textContent = s.group;
+    document.getElementById('lb-title').textContent = s.label;
+    document.getElementById('lb-path').textContent = s.path.split('?')[0];
+    document.getElementById('lb-count').textContent = `${openIdx + 1} / ${data.length}`;
+    document.querySelectorAll('.lb-sizes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.size === lbSize)));
+    if (lbSize === 'perspective') {
+      document.getElementById('lb-views').innerHTML = `<figure class="dev persp" data-size="perspective"><div class="tilt"><div class="shell"><div class="chrome"><i></i><i></i><i></i><span></span></div><img src="shots/${esc(s.views.desktop)}" alt="${esc(s.label)}, perspective"></div></div><figcaption><b>Perspective</b> · desktop</figcaption></figure>`;
+      layout(); return;
+    }
+    const sizes = lbSize === 'all' ? ['desktop', 'tablet', 'mobile'] : [lbSize];
+    document.getElementById('lb-views').innerHTML = sizes.map((v) =>
+      `<figure class="dev ${v}" data-size="${v}"><div class="shell">${v === 'desktop' ? '<div class="chrome"><i></i><i></i><i></i><span></span></div>' : ''}<img src="shots/${esc(s.views[v])}" alt="${esc(s.label)}, ${v}"></div><figcaption><b>${v === 'mobile' ? 'Phone' : v[0].toUpperCase() + v.slice(1)}</b> · ${PX[v]} px</figcaption></figure>`).join('');
+    layout();
+  }
+  function open(i) {
+    if (!data[i]) return;
+    if (lb.hidden) lastFocus = document.activeElement;
+    openIdx = i;
+    lb.hidden = false; document.body.classList.add('lb-open');
+    paint();
+    document.getElementById('lb-close').focus();
+  }
+  function close() { lb.hidden = true; openIdx = -1; document.body.classList.remove('lb-open'); if (lastFocus) lastFocus.focus(); }
+  function step(d) { open((openIdx + d + data.length) % data.length); }
+  document.querySelector('.lb-sizes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; lbSize = b.dataset.size; paint(); });
+  window.addEventListener('resize', layout);
+
+  document.querySelector('.seg').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    view = b.dataset.view; try { localStorage.setItem('cs-view', view); } catch (err) {}
+    render();
+  });
+  document.getElementById('gallery').addEventListener('click', (e) => { const b = e.target.closest('.shot'); if (b) open(Number(b.dataset.i)); });
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', () => step(-1));
+  document.getElementById('lb-next').addEventListener('click', () => step(1));
+  lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lb-views') close(); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+    const k = { '1': 'all', '2': 'desktop', '3': 'tablet', '4': 'mobile', '5': 'perspective' }[e.key];
+    if (k) { lbSize = k; paint(); }
+  });
+  document.querySelector('.tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  });
+
+
+
+  // ── users tabs ──
+  const USERS = [
+    { title: 'Candidate', quote: '“I just want to know if I’m still in the running, and what I need to do next.”', goals: ['Apply in one sitting', 'Know where the application stands', 'Get the offer and join without chasing anyone'], pains: ['No status after applying', 'Long forms with unclear fields', 'Emails from many different teams'], gave: ['A home screen with one next step', 'A three-step form with a review page', 'The full journey, phase by phase'], img: 'cand-home' },
+    { title: 'Reviewers', quote: '“Show me who is waiting for me, and let me decide in one click.”', goals: ['Clear their queue quickly', 'Decide with the right context', 'Book interviews without back-and-forth'], pains: ['Applications arriving by email', 'No view of what other teams decided', 'Manual interview scheduling'], gave: ['An approvals queue with context in place', 'Single and bulk decisions with reasons', 'Manual interviewer booking with the meeting link'], img: 'slh-queue' },
+    { title: 'Joining teams', quote: '“I need every document verified and the GID issued before day one.”', goals: ['Release offers that look right', 'Verify documents fast', 'Finish onboarding before the start date'], pains: ['Offer letters built by hand', 'Documents spread across inboxes', 'No single view of who starts when'], gave: ['A live preview of the real PDF offer', 'A per-candidate document checklist', 'Onboarding tabs sorted by start date'], img: 'hr-onboarding' },
+    { title: 'Admin', quote: '“When something goes wrong, I need to see what happened and fix it.”', goals: ['Manage people and roles', 'Keep emails accurate', 'Correct a stuck application'], pains: ['No audit trail', 'Email wording hard-coded', 'Stages fixed in spreadsheets'], gave: ['A full audit log with filters', 'Editable, testable email templates', 'Stage overrides with a required reason'], img: 'admin-dashboard' },
+  ];
+  const upanel = document.getElementById('upanel');
+  const li = (arr) => '<ul>' + arr.map((x) => `<li>${esc(x)}</li>`).join('') + '</ul>';
+  function showUser(i) {
+    const u = USERS[i];
+    document.querySelectorAll('.utabs button').forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.u) === i)));
+    upanel.innerHTML = `<div><h3>${esc(u.title)}</h3><p class="quote">${esc(u.quote)}</p>
+      <div class="ulist"><div><b>Goals</b>${li(u.goals)}</div><div><b>Frustrations</b>${li(u.pains)}</div><div><b>What the portal gives them</b>${li(u.gave)}</div></div></div>
+      <figure><img src="${shot(u.img, 'desktop')}" alt="${esc(u.title)} screen" loading="lazy"><figcaption>Where ${esc(u.title.toLowerCase())} start</figcaption></figure>`;
+  }
+  document.querySelector('.utabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showUser(Number(b.dataset.u)); });
+  document.querySelector('.utabs').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const btns = [...document.querySelectorAll('.utabs button')]; const cur = btns.findIndex((b) => b.getAttribute('aria-selected') === 'true');
+    const n = (cur + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + btns.length) % btns.length;
+    btns[n].focus(); showUser(n); e.preventDefault();
+  });
+  showUser(0);
+
+  // ── key decisions ──
+  const DECISIONS = [
+    ['One next step on the candidate home', 'Instead of a status table, the home screen shows one card with the single action due, written as a sentence. Sixteen variants cover every stage, from “complete your form” to “welcome to Tech Mahindra”.', 'cand-home'],
+    ['The same dashboard for every team', 'Every internal role gets the same layout: a banner that says how many need you, four numbers, tabs by status, search, and a queue with one primary action per row.', 'hr-onboarding'],
+    ['A three-step form with a review page', 'The application form is split into details, internship and documents, then a plain review. Documents open as previews, and the form locks after the interview.', 'cand-caf-edit'],
+    ['The journey grouped into phases', 'Thirteen backend stages are grouped into five phases. Only the current phase opens, so candidates see where they are without reading the whole process.', 'cand-application'],
+    ['An email for every decision', 'Each step sends a branded email. Admins can edit, preview, test or pause every template, and failures are explained in plain words.', 'admin-emails'],
+    ['One card for every sign-in screen', 'Sign in, register, verify, forgot and reset password share one cream card on maroon, so moving between them never feels like a different site.', 'sign-in'],
+  ];
+  const dlist = document.getElementById('dlist'), dview = document.getElementById('dview');
+  dlist.innerHTML = DECISIONS.map(([title, body], i) => `<button role="tab" type="button" aria-selected="${i === 0}" data-d="${i}"><span>${String(i + 1).padStart(2, '0')}</span><b>${esc(title)}</b><p>${esc(body)}</p></button>`).join('');
+  function showDecision(i) {
+    dlist.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(Number(b.dataset.d) === i)));
+    const slug = DECISIONS[i][2];
+    dview.innerHTML = `<div class="win2"><div class="chrome"><i></i><i></i><i></i></div><img src="${shot(slug, 'desktop')}" alt="${esc(DECISIONS[i][0])}"></div>
+      <div class="cap"><span>${String(i + 1).padStart(2, '0')} / ${String(DECISIONS.length).padStart(2, '0')}</span><button type="button" data-open="${slug}">View all three sizes</button></div>`;
+  }
+  dlist.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showDecision(Number(b.dataset.d)); });
+  dview.addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (!b) return; const i = data.findIndex((s) => s.slug === b.dataset.open); if (i >= 0) open(i); });
+  showDecision(0);
+
+  // ── information architecture (filled once screens load) ──
+  function drawIA() {
+    const count = (g) => data.filter((s) => s.group === g).length;
+    const item = (g, label) => `<a href="#${slugify(g)}">${esc(label || g)}<em>${count(g)}</em></a>`;
+    const teams = ['WFM SPOC', 'Service Line Head', 'Interviewer', 'Campus Head', 'Campus Team', 'Compliance QC', 'Offer Desk', 'HR Associate', 'Hub TIM', 'Reporting Manager', 'Leadership'];
+    document.getElementById('ia-grid').innerHTML =
+      `<div class="ia-col"><b>Public</b><div class="ia-list">${item('Public site')}</div><p class="ia-note">Positions, process, policies and sign-in.</p></div>
+       <div class="ia-col core"><b>Internal team workspaces</b><div class="ia-list two-col">${teams.map((g) => item(g)).join('')}</div></div>
+       <div class="ia-col"><b>Candidate &amp; platform</b><div class="ia-list">${item('Candidate')}${item('Admin')}</div><p class="ia-note">The candidate’s own portal, and the admin console behind everything.</p></div>`;
+    document.getElementById('meta-scope').textContent = `${data.length} screens, ${new Set(data.map((s) => s.group)).size} areas`;
+  }
+
+  // ── reading progress + section index ──
+  const prog = document.getElementById('progress');
+  const links = [...document.querySelectorAll('.jump a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.setProperty('--p', h > 0 ? Math.min(1, scrollY / h) : 0);
+    let cur = null;
+    for (const s of secs) if (s.getBoundingClientRect().top < 120) cur = s;
+    links.forEach((a) => a.classList.toggle('on', cur && a.getAttribute('href') === '#' + cur.id));
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  (window.SHOTS ? Promise.resolve(window.SHOTS) : fetch('shots/manifest.json').then((r) => r.json())).then((m) => {
+    data = m.slice().sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
+    document.getElementById('f-screens').innerHTML = `${data.length}`;
+    render(); drawIA(); onScroll();
+  }).catch(() => { document.getElementById('count').textContent = 'The screen list didn’t load. Refresh to try again.'; });
+})();
+</script>
+
+</body>
+</html>
