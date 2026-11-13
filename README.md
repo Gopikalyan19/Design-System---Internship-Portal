@@ -14,7 +14,7 @@
 
 <br>
 
-<h2 align="center">👋 About</h2>
+<h2 align="center">About</h2>
 
 <table>
 <tr>
@@ -22,11 +22,11 @@
 
 The **TechM Internship Portal** carries a campus internship application from sign-up to certificate. Candidates apply and always know their next step; **twelve internal teams** review, interview, offer and onboard them, all on **one design system**.
 
-- 🎯 **One next step** on the candidate home, written as a sentence
-- 🧭 **One dashboard pattern** reused by every internal role
-- 📝 **A three-step form** with a plain review page
-- ✉️ **An email for every decision**, editable by admins
-- 📱 **Every screen checked** at 1440, 834 and 390 px
+- **One next step** on the candidate home, written as a sentence
+- **One dashboard pattern** reused by every internal role
+- **A three-step form** with a plain review page
+- **An email for every decision**, editable by admins
+- **Every screen checked** at 1440, 834 and 390 px
 
 </td>
 <td width="45%" align="center" valign="middle">
@@ -37,7 +37,7 @@ The **TechM Internship Portal** carries a campus internship application from sig
 
 <br>
 
-<h2 align="center">🎨 Design tokens</h2>
+<h2 align="center">Design tokens</h2>
 
 <div align="center">
 
@@ -80,7 +80,7 @@ The **TechM Internship Portal** carries a campus internship application from sig
 
 <br>
 
-<h2 align="center">💻 Technologies</h2>
+<h2 align="center">Technologies</h2>
 
 <div align="center">
 
@@ -98,7 +98,39 @@ The **TechM Internship Portal** carries a campus internship application from sig
 
 <br>
 
-<h2 align="center">📊 Statistics</h2>
+<h2 align="center">Statistics</h2>
+
+<p align="center"><sub>Live from GitHub, updated automatically</sub></p>
+
+<table align="center">
+<tr>
+<td width="58%" align="center" valign="top">
+<img src="https://github-readme-stats.vercel.app/api?username=Gopikalyan19&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&bg_color=0A0838&title_color=F8B4A3&icon_color=E31837&text_color=C9C6DC&ring_color=E31837&custom_title=GitHub%20stats" alt="GitHub stats" width="100%">
+</td>
+<td width="42%" align="center" valign="top">
+<img src="https://streak-stats.demolab.com?user=Gopikalyan19&hide_border=true&background=0A0838&stroke=2A2766&ring=E31837&fire=E31837&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=F8B4A3&sideLabels=C9C6DC&dates=8F8CB3" alt="Contribution streak" width="100%">
+</td>
+</tr>
+</table>
+
+<div align="center">
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Gopikalyan19&custom_title=Contribution%20graph&hide_border=true&bg_color=0A0838&color=C9C6DC&title_color=F8B4A3&line=E31837&point=F8B4A3&area=true&area_color=E31837" alt="Contribution graph" width="100%">
+</div>
+
+<table align="center">
+<tr>
+<td width="50%" align="center" valign="top">
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Gopikalyan19&layout=compact&hide_border=true&bg_color=0A0838&title_color=F8B4A3&text_color=C9C6DC&langs_count=8" alt="Top languages" width="100%">
+</td>
+<td width="50%" align="center" valign="top">
+<a href="https://github.com/Gopikalyan19/Minions"><img src="https://github-readme-stats.vercel.app/api/pin/?username=Gopikalyan19&repo=Minions&show_owner=true&hide_border=true&bg_color=0A0838&title_color=F8B4A3&icon_color=E31837&text_color=C9C6DC" alt="Repository" width="100%"></a>
+</td>
+</tr>
+</table>
+
+<br>
+
+<h2 align="center">Design system in numbers</h2>
 
 <div align="center">
 <img src="assets/stats.png" alt="23 colour tokens, 15 text styles, 9 spacing steps, 40+ components, 18 workflow states; 104 screens, 12 role workspaces, 312 screenshots plus 208 mockups" width="100%">
@@ -106,7 +138,7 @@ The **TechM Internship Portal** carries a campus internship application from sig
 
 <br>
 
-<h2 align="center">🗺️ The journey</h2>
+<h2 align="center">The journey</h2>
 
 ```mermaid
 flowchart LR
@@ -127,7 +159,7 @@ flowchart LR
 
 <br>
 
-<h2 align="center">🖼️ Screens</h2>
+<h2 align="center">Screens</h2>
 
 <p align="center">104 screens across 14 areas. Each screen folder holds <code>desktop</code>, <code>tablet</code>, <code>mobile</code>, <code>perspective</code> and <code>devices</code> images.</p>
 
@@ -170,7 +202,7 @@ flowchart LR
 
 <br>
 
-<h2 align="center">📁 Folder structure</h2>
+<h2 align="center">Folder structure</h2>
 
 ```text
 docs/portfolio/
